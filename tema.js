@@ -1,0 +1,18 @@
+// reserva: usa as fotos de produtos se as fotos do topo não estiverem na pasta
+document.querySelectorAll('.reel img').forEach((img,i)=>{const t=new Image();t.onerror=()=>img.src='assets/produtos/'+['blocos','cimento-votoran','porcelanato','tinta'][i]+'.jpg';t.src=img.getAttribute('src')});
+// sem o arquivo de vídeo, esconde o player
+const vid=document.querySelector('#video-como'),semVideo=()=>vid.closest('section').classList.add('sem-video');
+if(vid){vid.querySelector('source').addEventListener('error',semVideo);if(vid.networkState===3)semVideo()}
+// lista de cotação
+let cot={};try{cot=JSON.parse(localStorage.getItem('cotacao'))||{}}catch{}
+document.body.insertAdjacentHTML('beforeend','<button id="lista-btn" type="button"></button><dialog id="cot" aria-label="Lista de cotação"><h3>Sua lista de cotação</h3><ul></ul><p><a class="btn btn-lima" target="_blank" rel="noopener">Enviar pelo WhatsApp</a> <button type="button" class="btn" data-fechar>Fechar</button></p></dialog>');
+const bt=document.querySelector('#lista-btn'),dl=document.querySelector('#cot'),env=dl.querySelector('a');
+function pintar(){const it=Object.entries(cot);bt.textContent='🧾 Minha lista ('+it.reduce((a,[,q])=>a+q,0)+')';
+dl.querySelector('ul').replaceChildren(...(it.length?it:[['Lista vazia. Adicione produtos do catálogo.',0]]).map(([n,q])=>{const li=document.createElement('li'),s=document.createElement('span');s.textContent=q?q+'× '+n:n;li.append(s);if(q)for(const[r,d]of[['−',-1],['+',1]]){const b=document.createElement('button');b.type='button';b.textContent=r;b.ariaLabel=(d>0?'Mais ':'Menos ')+n;b.onclick=()=>mudar(n,d);li.append(b)}return li}));
+env.hidden=!it.length;env.href='https://wa.me/'+LOJA.whatsapp+'?text='+encodeURIComponent('Olá! Quero cotar:\n'+it.map(([n,q])=>q+'× '+n).join('\n'))}
+function mudar(n,d){cot[n]=(cot[n]||0)+d;if(cot[n]<1)delete cot[n];try{localStorage.setItem('cotacao',JSON.stringify(cot))}catch{}pintar()}
+bt.onclick=()=>dl.showModal();dl.querySelector('[data-fechar]').onclick=()=>dl.close();
+function botoes(){document.querySelectorAll('#lista .card').forEach(c=>{if(c.querySelector('.add'))return;const n=c.querySelector('h3').textContent,b=document.createElement('button');b.type='button';b.className='btn add';b.textContent='+ Adicionar à lista';b.onclick=()=>{mudar(n,1);bt.classList.remove('pula');void bt.offsetWidth;bt.classList.add('pula')};c.append(b)})}
+new MutationObserver(botoes).observe(document.querySelector('#lista'),{childList:true});botoes();pintar();
+// cartões inclinam com o mouse
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.casos button,.serv li');document.querySelectorAll('[data-t]').forEach(x=>{if(x!==c){x.style.transform='';delete x.dataset.t}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.dataset.t=1;c.style.transform=`perspective(700px) rotateX(${-y*7}deg) rotateY(${x*7}deg) translateY(-4px)`});
