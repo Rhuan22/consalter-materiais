@@ -47,6 +47,8 @@ body{
 ::selection{background:var(--laranja);color:var(--grafite-3)}
 
 /* ---------- Foco sempre visível (teclado) ---------- */
+/* Sem o flash azul padrão do Android/iOS ao tocar em links, botões e imagens */
+*{-webkit-tap-highlight-color:transparent}
 :focus-visible{
   outline:3px solid var(--laranja-forte);
   outline-offset:3px;

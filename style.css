@@ -8,7 +8,7 @@
   --laranja:#FF7A1A; --laranja-hover:#F97316; --laranja-forte:#EA580C; --laranja-clara:#FFE9D9;
   --raio:20px; color-scheme:light;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.6 "DM Sans",Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
