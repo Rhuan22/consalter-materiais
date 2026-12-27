@@ -91,11 +91,14 @@ function renderChips(aba){if(!chipsEl)return;chipsEl.innerHTML=CHIPS[aba].map(([
 $$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>{x.classList.toggle('ativo',x===t);x.setAttribute('aria-selected',x===t)});moverInd(t);renderChips(t.dataset.tab)});
 renderChips('estrutura');requestAnimationFrame(()=>moverInd($('.tab.ativo')));addEventListener('resize',()=>moverInd($('.tab.ativo')));
 
-// Mapa da Consalter em Contato
+// Mapa da Consalter em Contato — carregado só quando aparece na tela (site mais leve)
 const MAPA='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(LOJA.endereco);
 const contatoEl=$('#contato');
 if(contatoEl){contatoEl.insertAdjacentHTML('beforeend','<div id="mapa"></div>');
-$('#mapa').innerHTML=`<iframe title="Mapa da Consalter Materiais de Construção" loading="eager" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3599.666560084853!2d-54.54179762481218!3d-25.549481577485967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f6913ec7289be7%3A0xefc3e43b3c682553!2sAv.%20Felipe%20Wandscheer%2C%203475%20-%20Panorama%2C%20Foz%20do%20Igua%C3%A7u%20-%20PR%2C%2085856-470!5e0!3m2!1spt-BR!2sbr!4v1798152722442!5m2!1spt-BR!2sbr"></iframe><p><a class="btn btn-laranja" target="_blank" rel="noopener" href="${MAPA}">Ver no mapa</a> <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LOJA.endereco)}">Como chegar</a></p>`}
+const mapaEl=$('#mapa');
+const SRC_MAPA='https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3599.666560084853!2d-54.54179762481218!3d-25.549481577485967!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f6913ec7289be7%3A0xefc3e43b3c682553!2sAv.%20Felipe%20Wandscheer%2C%203475%20-%20Panorama%2C%20Foz%20do%20Igua%C3%A7u%20-%20PR%2C%2085856-470!5e0!3m2!1spt-BR!2sbr!4v1798152722442!5m2!1spt-BR!2sbr';
+const carregarMapa=()=>{if(mapaEl.dataset.ok)return;mapaEl.dataset.ok='1';mapaEl.innerHTML=`<iframe title="Mapa da Consalter Materiais de Construção" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${SRC_MAPA}"></iframe><p><a class="btn btn-laranja" target="_blank" rel="noopener" href="${MAPA}">Ver no mapa</a> <a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(LOJA.endereco)}">Como chegar</a></p>`};
+if('IntersectionObserver' in window){new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){carregarMapa();o.disconnect()}}),{rootMargin:'300px'}).observe(mapaEl)}else{carregarMapa()}}
 
 // ===== Animações de entrada + parallax (scroll-driven, respeita reduced-motion) =====
 if(!calmo){

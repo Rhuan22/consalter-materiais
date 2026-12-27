@@ -181,7 +181,11 @@ tr:last-child td{border-bottom:0}
 details{border-bottom:1px solid var(--linha)}
 
 /* ---------- Contato ---------- */
-.contato-grid{align-items:start;max-width:1020px;margin:auto}
+.contato-grid{align-items:stretch;max-width:1020px;margin:auto}
+#info{display:flex;flex-direction:column}
+#info .btn{align-self:flex-start;margin-top:auto}
+.contato-form{display:flex;flex-direction:column}
+.contato-form .form-nota{margin-top:auto;padding-top:12px}
 #info{background:var(--salvia-escura);color:#fff;border-radius:var(--raio);padding:30px;box-shadow:var(--sombra)}
 #info h3{margin-top:0;color:var(--areia)}
 #info p{margin:0 0 12px}
@@ -189,7 +193,7 @@ details{border-bottom:1px solid var(--linha)}
 .contato-form{background:#EEF0F3;border:1px solid var(--linha);border-radius:var(--raio);padding:30px;box-shadow:var(--sombra-pq)}
 .form-nota{color:var(--tinta-suave);font-size:.88rem;margin:12px 0 0}
 #mapa{margin:36px auto 0;max-width:1020px;text-align:center}
-#mapa iframe{width:100%;height:380px;border:0;border-radius:var(--raio);box-shadow:var(--sombra-pq)}
+#mapa iframe{width:100%;height:340px;border:0;border-radius:var(--raio);box-shadow:var(--sombra-pq)}
 #mapa .btn{margin:16px 5px 0}
 .pino{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:280px;border-radius:var(--raio);background:linear-gradient(var(--card) 8px,transparent 0) 0 0/100% 64px,linear-gradient(90deg,var(--card) 8px,transparent 0) 0 0/90px 100%,#ECEEF0;border:1px solid var(--linha);color:var(--tinta)}
 .pino span{font-size:3.2rem}

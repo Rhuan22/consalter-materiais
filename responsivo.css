@@ -108,6 +108,7 @@
   dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);padding:26px 20px 22px;max-height:calc(100dvh - 24px);overflow-y:auto}
 
   /* Contato e mapa */
+  .contato-grid{align-items:start}
   .contato-form,#info{padding:24px 20px}
   #mapa iframe{height:300px}
 
