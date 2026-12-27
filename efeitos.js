@@ -17,6 +17,16 @@ if(topTxt&&!calmo)setInterval(()=>{topTxt.classList.add('troca');setTimeout(()=>
 // Navbar: sombra ao rolar + link ativo + menu mobile
 const headerEl=$('#site-header');
 addEventListener('scroll',()=>{headerEl.classList.toggle('rolou',scrollY>10)},{passive:true});
+/* Menu: esconde ao descer e reaparece assim que o scroll sobe um pouco (desktop e mobile) */
+let ultimoY=scrollY, tickMenu=false;
+const controlarMenu=()=>{
+  const y=scrollY, menuAberto=!!($('#mobile-menu')&&!$('#mobile-menu').hidden);
+  if(y<80||y<ultimoY-4||menuAberto) headerEl.classList.remove('escondido');
+  else if(y>ultimoY+4) headerEl.classList.add('escondido');
+  ultimoY=y; tickMenu=false;
+};
+addEventListener('scroll',()=>{if(!tickMenu){tickMenu=true;requestAnimationFrame(controlarMenu)}},{passive:true});
+addEventListener('resize',()=>{headerEl.classList.remove('escondido');ultimoY=scrollY});
 const marcaNav=()=>{let atual;$$('.nav-link').forEach(a=>{if(a.hash&&document.querySelector(a.hash)&&document.querySelector(a.hash).getBoundingClientRect().top<innerHeight/2)atual=a});if(atual)$$('.nav-link').forEach(a=>a.classList.toggle('ativo',a===atual))};
 addEventListener('scroll',marcaNav,{passive:true});marcaNav();
 const menuBtn=$('#menu-btn'),mobileMenu=$('#mobile-menu');

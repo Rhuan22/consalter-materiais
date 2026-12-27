@@ -4,11 +4,13 @@
   --nav-h:72px; --top-h:40px;
 }
 /* Limpeza: sem rolagem lateral, cards legíveis, sem barra de progresso no topo */
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 body{--card:#F7F8F9;--linha:#CBD1D8}
 #rolo{display:none!important}
 input,select,textarea{background:#F7F8F9}
 header#site-header{position:sticky;top:0;z-index:54;padding:0;border-bottom:0;background:transparent;backdrop-filter:none;box-shadow:none;display:block}
+header#site-header{transition:transform .32s ease}
+header#site-header.escondido{transform:translateY(-105%)}
 .topbar{height:var(--top-h);display:flex;align-items:center;justify-content:center;gap:14px;background:linear-gradient(90deg,#1B1F24,#3A4048 55%,#1B1F24);color:#E5E7EB;font-size:.86rem;font-weight:600;padding:0 16px;position:relative;z-index:55;overflow:hidden;transition:height .35s ease,opacity .3s ease}
 header.rolou .topbar{height:0;opacity:0}
 .topbar p{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
