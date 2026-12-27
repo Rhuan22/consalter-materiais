@@ -1,0 +1,238 @@
+/* ============================================================
+   Consalter — Canteiro Editorial (camada final de identidade)
+   Carregada por último nas páginas. Não altera HTML/JS/fórmulas:
+   apenas tokens, superfícies, foco e motion contido.
+   ============================================================ */
+
+:root{
+  /* Marca */
+  --grafite:#23272C;
+  --grafite-2:#20242A;
+  --grafite-3:#171B1F;
+  --papel:#E7EAEE;
+  --gelo:#F7F8FA;
+  --linha-forte:#9AA3AD;
+  --laranja:#FF7A1A;
+  --laranja-forte:#EA580C;
+  --laranja-texto:#C2410C;
+  --laranja-clara:#FFE9D9;
+
+  /* Remapeamento dos tokens legados (style.css/efeitos.css) */
+  --salvia:#FF7A1A;
+  --salvia-escura:#C2410C;
+  --salvia-clara:#FFE9D9;
+  --areia:#23272C;
+  --areia-clara:#EEF0F3;
+  --tinta:#1C1F24;
+  --tinta-suave:#5F666F;
+  --linha:#C4CBD3;
+  --card:#F7F8FA;
+  --raio:20px;
+  --raio-pq:14px;
+  --sombra:8px 8px 0 rgba(28,31,36,.92);
+  --sombra-pq:4px 4px 0 rgba(28,31,36,.85);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ---------- Fundo de prancheta ---------- */
+html{background:var(--papel)}
+body{
+  background-color:var(--papel);
+  background-image:
+    linear-gradient(rgba(35,39,44,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(35,39,44,.055) 1px, transparent 1px);
+  background-size:44px 44px;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--laranja);color:var(--grafite-3)}
+
+/* ---------- Foco sempre visível (teclado) ---------- */
+:focus-visible{
+  outline:3px solid var(--laranja-forte);
+  outline-offset:3px;
+  border-radius:8px;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:1px}
+
+/* ---------- Tipografia editorial ---------- */
+h1,h2,h3,.logo-txt{font-family:"Archivo",sans-serif}
+h1{font-weight:900;letter-spacing:-.035em;text-wrap:balance}
+h2{font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+h3{font-weight:800;letter-spacing:-.02em}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font:800 .74rem "Archivo",sans-serif;letter-spacing:.18em;
+  color:var(--laranja-texto);text-align:left;
+}
+.eyebrow::before{content:"";width:30px;height:4px;border-radius:99px;background:var(--laranja);flex:none}
+.eyebrow-clara{color:#FFB27A}
+.secao-sub{text-wrap:pretty}
+
+/* ---------- Superfícies: borda definida + sombra dura ---------- */
+.card,.teaser-card,.serv li,.calc-card,.faq-vazio,.showcase-card,
+details,.dialog-card{
+  border:1.5px solid var(--grafite);
+  border-radius:var(--raio);
+  box-shadow:var(--sombra-pq);
+  background:var(--gelo);
+}
+.card:hover,.teaser-card:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:6px 6px 0 rgba(28,31,36,.92);
+}
+dialog{
+  border:1.5px solid var(--grafite);
+  border-radius:24px;
+  box-shadow:10px 10px 0 rgba(28,31,36,.92);
+}
+dialog::backdrop{background:rgba(23,27,31,.72)}
+
+/* ---------- Botões: marcação laranja com sombra deslocada ---------- */
+.btn{
+  border:1.5px solid var(--grafite);
+  border-radius:999px;
+  font-weight:800;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .2s,color .2s,border-color .2s;
+}
+.btn-laranja{
+  background:var(--laranja);
+  color:var(--grafite-3);
+  border-color:var(--grafite);
+  box-shadow:4px 4px 0 var(--grafite);
+}
+.btn-laranja:hover{
+  background:#FF8A3D;
+  transform:translate(-1px,-1px);
+  box-shadow:5px 5px 0 var(--grafite);
+}
+.btn-laranja:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--grafite)}
+.btn-ghost{
+  background:var(--gelo);color:var(--grafite);border-color:var(--grafite);
+  box-shadow:3px 3px 0 rgba(35,39,44,.9);
+}
+.btn-ghost:hover{background:var(--grafite);color:#fff;transform:translate(-1px,-1px)}
+.btn.alt{background:#E9EBEE;color:var(--grafite);border-color:var(--grafite);box-shadow:3px 3px 0 rgba(35,39,44,.9)}
+.btn.alt:hover{background:var(--laranja-clara);color:var(--laranja-texto)}
+.btn-oferta{background:var(--laranja-forte);border-color:var(--grafite);color:#fff;box-shadow:3px 3px 0 var(--grafite)}
+.btn-oferta:hover{background:var(--laranja-texto);border-color:var(--grafite)}
+
+/* ---------- Campos: alvo grande e foco laranja ---------- */
+input,select,textarea{
+  background:#fff;
+  border:1.5px solid var(--linha-forte);
+  border-radius:14px;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--laranja-forte);
+  box-shadow:0 0 0 4px var(--laranja-clara);
+}
+input[type=checkbox]{accent-color:var(--laranja-forte)}
+input[type=range]{accent-color:var(--laranja-forte)}
+
+/* ---------- Navbar / dropdown / menu mobile ---------- */
+.navbar{background:rgba(231,234,238,.96);border-bottom:1.5px solid var(--grafite)}
+.nav-link{border-radius:12px}
+.nav-link.ativo{background:var(--grafite);color:#fff;box-shadow:3px 3px 0 var(--laranja)}
+.dropdown{
+  background:var(--gelo);
+  border:1.5px solid var(--grafite);
+  border-radius:18px;
+  box-shadow:6px 6px 0 rgba(28,31,36,.92);
+}
+.dropdown button:hover{background:var(--laranja-clara);color:var(--laranja-texto)}
+.mobile-menu{
+  background:var(--gelo);
+  border:1.5px solid var(--grafite);
+  border-radius:20px;
+  box-shadow:6px 6px 0 rgba(28,31,36,.92);
+}
+.mobile-menu a{border-radius:12px}
+.mobile-menu a:hover{background:var(--laranja-clara)}
+.logo-marca{
+  background:var(--laranja);color:var(--grafite-3);
+  border:1.5px solid var(--grafite);
+  border-radius:14px 14px 14px 5px;
+  box-shadow:3px 3px 0 var(--grafite);
+}
+
+/* ---------- Hero: moldura dura deslocada na foto ---------- */
+.hero .reel{
+  border:1.5px solid var(--grafite);
+  border-radius:32px 32px 32px 10px;
+  box-shadow:12px 12px 0 var(--grafite);
+}
+.hero-selo{
+  background:var(--gelo);
+  border:1.5px solid var(--grafite);
+  border-radius:18px;
+  box-shadow:5px 5px 0 var(--grafite);
+}
+.hero-selo b{color:var(--laranja-texto)}
+.faixa-nums{background:var(--grafite);border-top:1.5px solid var(--grafite);border-bottom:1.5px solid var(--grafite)}
+.faixa-nums .nums b{color:var(--laranja)}
+
+/* ---------- Calculadora ---------- */
+.calc-card{box-shadow:8px 8px 0 rgba(28,31,36,.92)}
+.passos li[data-passo]{font-family:"Archivo",sans-serif}
+.opt{
+  border:1.5px solid var(--linha-forte);
+  border-radius:16px;background:#fff;
+  transition:transform .2s var(--ease),border-color .2s,box-shadow .2s,background .2s;
+}
+.opt:hover{border-color:var(--grafite);transform:translate(-1px,-1px);box-shadow:3px 3px 0 rgba(28,31,36,.9)}
+.opt.selecionado,.opt[aria-checked="true"],.opt.ativa{
+  border-color:var(--grafite);background:var(--laranja-clara);
+  box-shadow:3px 3px 0 var(--grafite);
+}
+progress{accent-color:var(--laranja-forte)}
+table th{background:var(--grafite);color:#fff;font-family:"Archivo",sans-serif;letter-spacing:.03em}
+.total-linha b{color:var(--laranja-texto)}
+
+/* ---------- Catálogo / ofertas ---------- */
+.card.em-oferta,.mq-card.em-oferta{
+  border:1.5px solid var(--grafite);
+  background:linear-gradient(180deg,#FFF7F2,var(--gelo));
+  box-shadow:5px 5px 0 var(--laranja-forte);
+}
+.selo-oferta{
+  background:var(--laranja-forte);color:#fff;
+  border:1.5px solid var(--grafite);
+  box-shadow:3px 3px 0 var(--grafite);
+  transform:rotate(2deg);
+}
+.preco s{color:var(--laranja-texto)}
+.filtro-oferta{color:var(--laranja-texto)}
+.filtro-oferta input{accent-color:var(--laranja-forte)}
+
+/* ---------- FAQ / detalhes ---------- */
+details{border-radius:18px}
+summary{font-family:"Archivo",sans-serif;font-weight:800}
+summary::after{background:var(--laranja-clara);color:var(--laranja-texto);border:1.5px solid var(--grafite)}
+details[open]{box-shadow:5px 5px 0 rgba(28,31,36,.92)}
+
+/* ---------- Rodapé grafite ---------- */
+footer{background:var(--grafite-3);border-top:1.5px solid var(--grafite);color:#C6CCD4}
+footer .foot-base{border-top-color:#343B43}
+
+/* ---------- WhatsApp flutuante ---------- */
+#zap{
+  background:var(--grafite);color:#fff;
+  border:1.5px solid var(--grafite);
+  box-shadow:4px 4px 0 var(--laranja);
+}
+#zap:hover{background:#343B43;transform:translate(-1px,-1px)}
+
+/* ---------- Motion contido e acessível ---------- */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .card:hover,.teaser-card:hover,.btn-laranja:hover,.btn-ghost:hover,
+  .opt:hover,#zap:hover{transform:none !important}
+}
+@media (hover:none){
+  .card:hover,.teaser-card:hover,.opt:hover{transform:none}
+}
