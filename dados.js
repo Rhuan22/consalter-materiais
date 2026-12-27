@@ -6,17 +6,17 @@ const PRECOS={cimento:['Cimento 50 kg','sacos',38.9],cal:['Cal hidratada 20 kg',
 // Coeficientes editáveis (referências usuais; confirmar com TCPO/SINAPI e fabricante)
 const C={seco:1.3,secoConc:1.52,dCim:1400,dCal:600,colante:5,colanteGrande:8,densRejunte:1.6,acoLaje:80,acoFund:60,imper:3,porta:1.68,janela:1.2,industrial:1700};
 const PRODUTOS=[['Cimentos','🧱','Cimento CP II','Votoran, Itambé, CSN e outras marcas. Uso geral em obras.','Saco 50 kg','cimento'],['Cimentos','🧱','Cal hidratada Itaú 20 kg','Cal Itaú (Votorantim) para assentamento e reboco.','Saco 20 kg','cal'],['Areias e britas','⛰️','Areia média','Para concreto e argamassa.','Por m³','areia'],['Areias e britas','🪨','Brita 1','Para concreto estrutural.','Por m³','brita'],['Tijolos e blocos','🧱','Blocos e tijolos','Cerâmicos e de concreto.','Vários tamanhos','bloco'],['Pisos e porcelanatos','◻️','Porcelanato','Áreas internas.','Por m²','piso'],['Argamassas e rejuntes','🪣','Argamassa colante','Quartzolit e outras. Para pisos e revestimentos.','Saco 20 kg','colante'],['Tintas','🎨','Tinta acrílica','Suvinil, Coral e outras. Paredes internas e externas.','Lata 18 L','tinta'],['Materiais hidráulicos','🚰','Tubos e conexões','Tigre e outras marcas. Água fria e esgoto.','Várias bitolas'],['Materiais elétricos','💡','Fios e disjuntores','Instalações residenciais.','Várias seções'],['Ferramentas','🔨','Ferramentas manuais','Para obra e reforma.','Diversas'],['Materiais para acabamento','🖌️','Massa corrida','Preparo de paredes internas.','Balde']];
-// Fotos reais de produtos em assets/produtos/ (troque o caminho quando tiver foto própria)
+// Fotos reais de produtos em  (troque o caminho quando tiver foto própria)
 const FOTOS={abaixo:'',fund:'',parede:'',laje:'',reboco:'',piso:'',pintura:'',
-'Cimento CP II':'assets/produtos/cimento-votoran.jpg',
-'Cal hidratada Itaú 20 kg':'assets/produtos/cal-itau.jpg',
-'Areia média':'assets/produtos/areia.jpg',
-'Brita 1':'assets/produtos/brita.jpg',
-'Blocos e tijolos':'assets/produtos/blocos.jpg',
-'Porcelanato':'assets/produtos/porcelanato.jpg',
-'Argamassa colante':'assets/produtos/argamassa.jpg',
-'Tinta acrílica':'assets/produtos/tinta.jpg',
-'Tubos e conexões':'assets/produtos/tubos.jpg',
-'Fios e disjuntores':'assets/produtos/fios.jpg',
-'Ferramentas manuais':'assets/produtos/ferramentas.jpg',
-'Massa corrida':'assets/produtos/massa-corrida.jpg'};
+'Cimento CP II':'cimento-votoran.jpg',
+'Cal hidratada Itaú 20 kg':'cal-itau.jpg',
+'Areia média':'areia.jpg',
+'Brita 1':'brita.jpg',
+'Blocos e tijolos':'blocos.jpg',
+'Porcelanato':'porcelanato.jpg',
+'Argamassa colante':'argamassa.jpg',
+'Tinta acrílica':'tinta.jpg',
+'Tubos e conexões':'tubos.jpg',
+'Fios e disjuntores':'fios.jpg',
+'Ferramentas manuais':'ferramentas.jpg',
+'Massa corrida':'massa-corrida.jpg'};

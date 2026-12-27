@@ -105,12 +105,12 @@ main>section#hz{height:320vh;padding:0;max-width:none}
 .fita button span{font:800 clamp(1.7rem,3.4vw,2.4rem) "DM Sans",sans-serif;letter-spacing:-.02em;line-height:1.08}
 .fita button small{font-size:1rem;opacity:.94;margin-bottom:6px}
 .fita button em{font-style:normal;font-weight:700;font-size:.85rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:7px 14px;border-radius:999px;margin-top:16px;backdrop-filter:blur(4px)}
-.fita [data-go=fund]{--t:url("assets/etapa-fundacao.webp")}
-.fita [data-go=parede]{--t:url("assets/etapa-parede.webp")}
+.fita [data-go=fund]{--t:url("etapa-fundacao.webp")}
+.fita [data-go=parede]{--t:url("etapa-parede.webp")}
 .fita [data-go=laje]{--t:linear-gradient(145deg,#6B7280,#374151)}
 .fita [data-go=reboco]{--t:linear-gradient(145deg,#9CA3AF,#6B7280)}
-.fita [data-go=piso]{--t:url("assets/etapa-piso.webp")}
-.fita [data-go=pintura]{--t:url("assets/etapa-pintura.webp")}
+.fita [data-go=piso]{--t:url("etapa-piso.webp")}
+.fita [data-go=pintura]{--t:url("etapa-pintura.webp")}
 .hz-dica{text-align:center;color:var(--tinta-suave);font-weight:600;padding:0 5% 28px;margin:0}
 
 /* ---------- Calculadora ---------- */

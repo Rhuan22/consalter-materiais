@@ -1,5 +1,7 @@
-// reserva: usa as fotos de produtos se as fotos do topo não estiverem na pasta
-document.querySelectorAll('.reel img').forEach((img,i)=>{const t=new Image();t.onerror=()=>img.src='assets/produtos/'+['blocos','cimento-votoran','porcelanato','tinta'][i]+'.jpg';t.src=img.getAttribute('src')});
+// enquanto não houver loja.jpg, mostra a composição de produtos
+const foto=document.querySelector('.reel img'),teste=new Image();teste.onerror=()=>{foto.src='hero-obra.webp';foto.alt='Materiais de construção'};teste.src='loja.jpg';
+// mapa na mesma grade do contato
+const mapa=document.querySelector('#mapa');if(mapa)document.querySelector('.contato-grid').append(mapa);
 // sem o arquivo de vídeo, esconde o player
 const vid=document.querySelector('#video-como'),semVideo=()=>vid.closest('section').classList.add('sem-video');
 if(vid){vid.querySelector('source').addEventListener('error',semVideo);if(vid.networkState===3)semVideo()}
@@ -26,4 +28,4 @@ if(!parado){const rev=new IntersectionObserver(es=>es.forEach(e=>{if(e.isInterse
 const pais=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('h2').forEach(h=>h.classList.remove('oculto'));pais.unobserve(e.target)}}),{rootMargin:'0px 0px -15% 0px'});
 document.querySelectorAll('main h2').forEach(h=>{h.classList.add('oculto');pais.observe(h.parentElement)});
 document.addEventListener('click',e=>{const img=e.target.closest('.add')?.closest('.card').querySelector('img');if(!img)return;const a=img.getBoundingClientRect(),b=bt.getBoundingClientRect(),v=img.cloneNode();v.className='voo';Object.assign(v.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.append(v);v.animate([{},{left:b.left+20+'px',top:b.top+'px',width:'40px',height:'40px',rotate:'360deg'}],{duration:750,easing:'cubic-bezier(.5,-.3,.6,1)'}).onfinish=()=>v.remove()},true);
-const arco=document.querySelector('.hero .reel');addEventListener('scroll',()=>{if(scrollY<innerHeight)arco.style.translate=`0 ${scrollY*.12}px`},{passive:true})}
+const arco=document.querySelector('.hero .reel');addEventListener('scroll',()=>{if(scrollY<innerHeight)arco.style.translate=`0 ${scrollY*0}px`},{passive:true})}
