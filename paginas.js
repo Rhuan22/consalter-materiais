@@ -17,9 +17,10 @@ $$('.nav-pill,.mobile-menu').forEach(m=>m.innerHTML=links);
 $('footer').insertAdjacentHTML('afterbegin',`<div class="rod"><div><strong>Consalter</strong><p>Materiais de construção<br>Foz do Iguaçu - PR</p></div><nav>${links}</nav><a class="btn btn-lima" href="#p-contato">Pedir cotação</a></div>`);
 document.body.insertAdjacentHTML('beforeend','<div id="cortina" aria-hidden="true"></div>');
 // trio de fotos na hero
-const hero=$('.hero'),lista=['porcelanato','cimento-votoran','blocos','tinta','brita','argamassa','areia','ferramentas','fios'];
+const hero=$('.hero'),lista=['porcelanato','cimento-votoran','tubos','tinta','brita','argamassa','areia','ferramentas','fios'];
 hero.insertAdjacentHTML('beforeend','<div class="trio">'+[0,1,2].map(i=>`<div><img src="${lista[i]}.jpg" alt=""></div>`).join('')+'</div>');
-let n=3;if(!calmo)setInterval(()=>{const img=$$('.trio img')[n%3];img.src=lista[n%lista.length]+'.jpg';img.animate([{clipPath:'inset(100% 0 0 0)',scale:1.25},{clipPath:'inset(0)',scale:1}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)'});n++},1600);
+let n=3;if(!calmo)setInterval(()=>{const q=$$('.trio div')[n%3],novo=new Image();novo.alt='';novo.src=lista[n%lista.length]+'.jpg';n++;
+novo.decode().then(()=>{q.append(novo);novo.animate([{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],{duration:900,easing:'cubic-bezier(.7,0,.2,1)'}).onfinish=()=>{while(q.children.length>1)q.firstChild.remove()}}).catch(()=>{})},1800);
 // rotas
 let atual;
 function mostrar(p){if(p===atual)return;atual=p;document.body.dataset.p=p;$$('main>[data-page]').forEach(s=>s.hidden=s.dataset.page!==p);$$('.nav-link').forEach(a=>a.classList.toggle('ativo',a.hash==='#p-'+p));
