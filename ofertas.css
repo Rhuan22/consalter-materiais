@@ -1,0 +1,75 @@
+/* Consalter — ofertas: tabloide, marquee de ferramentas, pop-up e order bumps */
+:root{--oferta:#EA580C; --oferta-clara:#FFE9D9; --laranja:#FF7A1A}
+
+/* ---------- Filtro "só ofertas" ---------- */
+.filtro-oferta{display:flex; align-items:center; gap:9px; font-weight:800; color:var(--oferta); cursor:pointer; padding-bottom:12px}
+.filtro-oferta input{width:20px; height:20px; margin:0; accent-color:var(--oferta); cursor:pointer}
+
+/* ---------- Cards em oferta ---------- */
+.card.em-oferta,.mq-card.em-oferta{border:2px solid var(--oferta); background:linear-gradient(180deg,#FFF7F2,#EEF0F3)}
+.selo-oferta{
+  position:absolute; top:14px; right:14px; z-index:3;
+  background:var(--oferta); color:#fff; font:800 .82rem "Archivo",sans-serif; letter-spacing:.04em;
+  padding:6px 12px; border-radius:999px; box-shadow:0 8px 18px rgba(234,88,12,.40);
+  transform:rotate(3deg);
+}
+.preco s{color:var(--oferta); font-weight:700; opacity:.85}
+.card-acoes{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px}
+.btn-oferta{background:var(--oferta); border-color:var(--oferta); color:#fff}
+.btn-oferta:hover{background:#C2410C; border-color:#C2410C}
+
+/* ---------- Marquee de ferramentas (final do catálogo) ---------- */
+#ferr-marquee{max-width:1120px; margin:64px auto 0; padding:0 5%}
+.marquee{
+  overflow:hidden; padding:18px 0 8px; cursor:grab;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.marquee:active{cursor:grabbing}
+.marquee:focus-visible{outline:3px solid var(--salvia); outline-offset:4px; border-radius:18px}
+.mq-track{display:flex; gap:18px; width:max-content; padding-right:18px; animation:mqCorrer 34s linear infinite}
+.marquee:hover .mq-track,.marquee:focus-within .mq-track{animation-play-state:paused}
+@keyframes mqCorrer{to{transform:translateX(-50%)}}
+.mq-card{
+  position:relative; width:270px; flex:none; background:#EEF0F3; border:1px solid var(--linha);
+  border-radius:var(--raio); padding:20px; text-align:center; box-shadow:var(--sombra-pq);
+  display:flex; flex-direction:column; align-items:center;
+}
+.mq-card h3{margin:12px 0 4px; font-size:1.02rem}
+.mq-card p{color:var(--tinta-suave); margin:0 0 8px; font-size:.92rem}
+.mq-card .preco{margin-top:auto; font-size:1.08rem}
+.mq-card .prod-foto{width:100%; height:170px}
+.mq-card .ico{margin-top:14px}
+
+/* ---------- Pop-up de oferta ---------- */
+.dlg-oferta{max-width:430px; text-align:center; padding:34px 30px 28px}
+.dlg-oferta img{width:100%; height:200px; object-fit:contain; border-radius:16px; background:#fff; border:1px solid var(--linha); padding:10px}
+.of-selo{display:inline-block; background:var(--oferta); color:#fff; font:800 .78rem "Archivo",sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:7px 16px; border-radius:999px; margin-bottom:16px; box-shadow:0 8px 18px rgba(234,88,12,.35)}
+.dlg-oferta h3{margin:16px 0 6px; font-size:1.35rem}
+.dlg-oferta p{color:var(--tinta-suave)}
+.of-preco{font-size:1.25rem; margin:14px 0 20px}
+.of-preco s{color:var(--oferta)}
+.of-preco b{color:var(--salvia-escura); font-size:1.5rem}
+.of-economia{display:block; font-size:.95rem; font-weight:800; color:#C2410C; margin-top:4px}
+.of-nota{font-size:.82rem; margin-top:14px}
+
+/* ---------- Order bumps (complementos no resultado) ---------- */
+.bumps{margin-top:26px; border:1.5px dashed var(--linha); border-radius:18px; padding:20px 22px; background:#F4F6F8}
+.bumps h4{margin:0 0 4px; font-size:1.05rem; color:var(--salvia-escura)}
+.bumps .bumps-sub{color:var(--tinta-suave); font-size:.92rem; margin:0 0 14px}
+.bump-lista{display:grid; gap:10px}
+.bump{display:flex; align-items:center; gap:12px; background:#EEF0F3; border:1.5px solid var(--linha); border-radius:14px; padding:12px 16px; cursor:pointer; transition:border-color .25s,background .25s}
+.bump:hover{border-color:var(--salvia)}
+.bump input{width:20px; height:20px; margin:0; accent-color:var(--salvia); flex:none}
+.bump .bump-info{flex:1; min-width:0}
+.bump .bump-info b{display:block}
+.bump .bump-info small{color:var(--tinta-suave)}
+.bump .bump-preco{font-weight:800; color:var(--salvia-escura); white-space:nowrap}
+.bumps-total{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--linha)}
+.bumps-total b{font-size:1.15rem; color:var(--salvia-escura)}
+.bump-add{margin-left:auto}
+
+@media(prefers-reduced-motion:reduce){
+  .mq-track{animation:none}
+  .marquee{overflow-x:auto}
+}

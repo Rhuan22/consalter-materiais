@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Calculadora de materiais — Consalter</title>
+<meta name="description" content="Calcule cimento, areia, brita, blocos, piso, tinta e mais para sua obra. Lista completa com PDF e WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23272C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF7A1A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='%2323272C' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link href="efeitos.css" rel="stylesheet">
+<link href="contemporaneo.css" rel="stylesheet">
+<link href="ofertas.css" rel="stylesheet">
+<link href="tema.css" rel="stylesheet">
+<link href="responsivo.css" rel="stylesheet">
+</head>
+<body>
+<a class="pular" href="calculadora.html">Ir para a calculadora</a>
+<header id="site-header">
+  <div class="topbar" aria-hidden="false">
+    <p><span class="topbar-dot" aria-hidden="true"></span><span id="topbar-txt">Calcule os materiais da sua obra em minutos</span></p>
+    <a href="index.html#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="navbar">
+    <a class="logo" href="index.html" aria-label="Consalter — início"><span class="logo-marca" aria-hidden="true">C</span><span class="logo-txt">consalter<small>Materiais de Construção</small></span></a>
+    <nav class="nav-pill" aria-label="Navegação principal">
+      <a class="nav-link" data-nav="home" href="index.html">Início</a>
+      <div class="nav-item">
+        <a class="nav-link" data-nav="calc" href="calculadora.html">Calculadora <span class="chev" aria-hidden="true">▾</span></a>
+        <div class="dropdown" role="menu">
+          <button type="button" data-go="parede">Construir uma parede</button>
+          <button type="button" data-go="piso">Assentar pisos</button>
+          <button type="button" data-go="fund">Fundação simples</button>
+          <button type="button" data-go="laje">Construir uma laje</button>
+          <button type="button" data-go="reboco">Rebocar uma parede</button>
+          <button type="button" data-go="pintura">Pintar um ambiente</button>
+          <button type="button" data-go="comodo">Cômodo completo</button>
+          <button type="button" data-go="muro">Construir um muro</button>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a class="nav-link" data-nav="cat" href="catalogo.html">Catálogo <span class="chev" aria-hidden="true">▾</span></a>
+        <div class="dropdown" role="menu">
+          <button type="button" data-cat="Cimentos">Cimentos e cal</button>
+          <button type="button" data-cat="Areias e britas">Areias e britas</button>
+          <button type="button" data-cat="Pisos e porcelanatos">Pisos e porcelanatos</button>
+          <button type="button" data-cat="Argamassas e rejuntes">Argamassas e rejuntes</button>
+          <button type="button" data-cat="Tintas">Tintas</button>
+          <button type="button" data-cat="Materiais hidráulicos">Hidráulica</button>
+          <button type="button" data-cat="Materiais elétricos">Elétrica</button>
+          <button type="button" data-cat="Ferramentas">Ferramentas</button>
+        </div>
+      </div>
+      <a class="nav-link" data-nav="sobre" href="sobre.html">Sobre e Contato</a>
+      <a class="nav-link" data-nav="faq" href="faq.html">FAQ</a>
+    </nav>
+    <div class="nav-acoes">
+      <a class="nav-fale" href="sobre.html#contato"><span aria-hidden="true">☺</span> Fale conosco</a>
+      <a class="btn btn-laranja" href="calculadora.html">Calcular obra</a>
+      <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html">Início</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="catalogo.html">Catálogo</a>
+      <a href="faq.html">FAQ</a>
+    <a href="sobre.html">Sobre e Contato</a>
+    <a href="sobre.html#servicos">Serviços</a>
+    <a href="faq.html">Dúvidas frequentes</a>
+    <a href="sobre.html#contato">Contato e mapa</a>
+    <a class="btn btn-laranja" href="calculadora.html">Calcular minha obra</a>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <h1>Quanto material a sua obra precisa?</h1>
+    <p class="secao-sub">Escolha o serviço, informe as medidas e receba a lista completa — com PDF e envio pelo WhatsApp. Toque em um atalho ou use a calculadora abaixo.</p>
+    <div class="casos">
+  <button type="button" data-go="muro">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M10 100H190M20 100V30H180V100M20 53H180M20 76H180M60 30V53M110 53V76M70 76V100M140 30V53"/></svg>
+    <span>Muro</span><small>Fechamento e fundação simples</small>
+  </button>
+  <button type="button" data-go="comodo">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M20 110V50L100 10L180 50V110ZM80 110V70H120V110M35 65H60V85H35ZM140 65H165V85H140Z"/></svg>
+    <span>Cômodo</span><small>Parede, reboco, piso e pintura</small>
+  </button>
+  <button type="button" data-go="piso">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M10 110L60 30H140L190 110ZM35 70H165M100 30V110M75 30L55 110M125 30L145 110"/></svg>
+    <span>Piso</span><small>Peças, argamassa e rejunte</small>
+  </button>
+</div>
+  </section>
+
+  <section id="calc" class="calc-secao">
+    <div class="calc-card">
+      <ol class="passos" aria-label="Progresso do cálculo">
+        <li data-passo="1"><span>1</span>Tipo de obra</li>
+        <li data-passo="2"><span>2</span>Medidas</li>
+        <li data-passo="3"><span>3</span>Revisão</li>
+        <li data-passo="4"><span>4</span>Resultado</li>
+      </ol>
+      <progress id="prog" max="4" value="1" aria-label="Progresso da calculadora"></progress>
+      <div id="app" aria-live="polite"></div>
+    </div>
+    <p class="calc-nota">As quantidades são estimativas e devem ser confirmadas conforme as condições reais da obra. Estruturas como laje e fundação exigem projeto de profissional habilitado.</p>
+    <p class="page-voltar"><a class="btn btn-ghost" href="catalogo.html">Ver produtos do catálogo →</a> <a class="btn alt" href="index.html#como-funciona">Ver o vídeo: como funciona</a></p>
+  </section>
+</main>
+<a id="zap" class="btn" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<footer>
+  <div class="foot-grid foot-grid-bling">
+    <div>
+      <a class="logo logo-foot" href="index.html"><span class="logo-marca" aria-hidden="true">C</span><span class="logo-txt">consalter<small>Materiais de Construção</small></span></a>
+      <p>Materiais das melhores marcas e ajuda para planejar sua construção ou reforma em Foz do Iguaçu e região.</p>
+      <p><a class="foot-social" href="https://instagram.com/rcl_gomes1" target="_blank" rel="noopener" aria-label="Instagram da Consalter">◎ Instagram</a></p>
+    </div>
+    <nav aria-label="Navegação do rodapé">
+      <b>Consalter</b>
+      <a href="index.html">Início</a>
+      <a href="calculadora.html">Calculadora</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="sobre.html">Sobre e Contato</a>
+    </nav>
+    <div class="foot-col">
+      <b>Serviços</b>
+      <a href="sobre.html#servicos">Orientação de materiais</a>
+      <a href="sobre.html#servicos">Planejamento da obra</a>
+      <a href="sobre.html#servicos">Orçamentos personalizados</a>
+      <a href="sobre.html#servicos">Entrega de materiais</a>
+    </div>
+    <div class="foot-col">
+      <b>Ajuda</b>
+      <a href="faq.html">Perguntas frequentes</a>
+      <a href="sobre.html#contato">Contato e mapa</a>
+      <button type="button" data-l="0">Política de privacidade</button>
+      <button type="button" data-l="1">Termos de uso</button>
+      <button type="button" data-l="2">Uso e autorização de imagem</button>
+    </div>
+  </div>
+  <p class="foot-base">© 2026 Consalter Materiais de Construção. Todos os direitos reservados. · Feito por Rhuan Corral, GC-Tandem. <a href="https://instagram.com/rcl_gomes1" target="_blank" rel="noopener">@rcl_gomes1</a></p>
+</footer>
+
+<dialog id="como-dlg" aria-labelledby="como-titulo">
+  <button class="dlg-x" onclick="document.getElementById('como-dlg').close()" aria-label="Fechar">✕</button>
+  <h3 id="como-titulo">Como funciona a calculadora</h3>
+  <ol class="como-passos">
+    <li><b>1. Escolha a obra</b><span>Parede, piso, fundação, laje, pintura e muito mais.</span></li>
+    <li><b>2. Informe as medidas</b><span>Comprimento, largura e altura — leva menos de um minuto.</span></li>
+    <li><b>3. Receba a lista</b><span>Materiais, quantidades e total estimado, com PDF e envio pelo WhatsApp.</span></li>
+  </ol>
+  <a class="btn btn-laranja" href="calculadora.html" onclick="document.getElementById('como-dlg').close()">Começar agora</a>
+</dialog>
+
+<dialog id="dlg" aria-labelledby="dlg-titulo">
+  <h3 id="dlg-titulo"></h3>
+  <p></p>
+  <button class="btn" onclick="document.getElementById('dlg').close()">Fechar</button>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="dados.js"></script>
+<script src="app.js"></script>
+<script src="efeitos.js"></script>
+<script src="contemporaneo.js"></script>
+</body>
+</html>

@@ -3,8 +3,9 @@
   --salvia:#3A4048; --salvia-escura:#20242A; --salvia-clara:#E9EBEE;
   --areia:#C3C9D1; --areia-clara:#D2D6DD;
   --papel:#E4E7EB; --card:#EEF0F3; --tinta:#1C1F24; --tinta-suave:#5F666F;
-  --linha:#C4CBD3; --acento:#3A4048; --zap:#1FA855;
+  --linha:#C4CBD3; --acento:#3A4048; --zap:#23272C;
   --sombra:0 18px 45px rgba(28,31,36,.16); --sombra-pq:0 6px 20px rgba(28,31,36,.10);
+  --laranja:#FF7A1A; --laranja-hover:#F97316; --laranja-forte:#EA580C; --laranja-clara:#FFE9D9;
   --raio:20px; color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -105,12 +106,12 @@ main>section#hz{height:320vh;padding:0;max-width:none}
 .fita button span{font:800 clamp(1.7rem,3.4vw,2.4rem) "DM Sans",sans-serif;letter-spacing:-.02em;line-height:1.08}
 .fita button small{font-size:1rem;opacity:.94;margin-bottom:6px}
 .fita button em{font-style:normal;font-weight:700;font-size:.85rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5);padding:7px 14px;border-radius:999px;margin-top:16px;backdrop-filter:blur(4px)}
-.fita [data-go=fund]{--t:url("etapa-fundacao.webp")}
-.fita [data-go=parede]{--t:url("etapa-parede.webp")}
+.fita [data-go=fund]{--t:url("assets/etapa-fundacao.webp")}
+.fita [data-go=parede]{--t:url("assets/etapa-parede.webp")}
 .fita [data-go=laje]{--t:linear-gradient(145deg,#6B7280,#374151)}
 .fita [data-go=reboco]{--t:linear-gradient(145deg,#9CA3AF,#6B7280)}
-.fita [data-go=piso]{--t:url("etapa-piso.webp")}
-.fita [data-go=pintura]{--t:url("etapa-pintura.webp")}
+.fita [data-go=piso]{--t:url("assets/etapa-piso.webp")}
+.fita [data-go=pintura]{--t:url("assets/etapa-pintura.webp")}
 .hz-dica{text-align:center;color:var(--tinta-suave);font-weight:600;padding:0 5% 28px;margin:0}
 
 /* ---------- Calculadora ---------- */
@@ -194,11 +195,11 @@ details{border-bottom:1px solid var(--linha)}
 .pino span{font-size:3.2rem}
 
 /* ---------- Rodapé / flutuante / diálogo ---------- */
-footer{background:var(--salvia-escura);color:#DCE7DF;padding:64px 5% 34px;margin-top:0}
+footer{background:var(--salvia-escura);color:#D8DCE2;padding:64px 5% 34px;margin-top:0}
 .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;max-width:1120px;margin:auto}
 .logo-foot{color:#fff}
-.logo-foot .logo-txt small{color:#A9C2B4}
-footer p{color:#B9CCC2}
+.logo-foot .logo-txt small{color:#9AA3AD}
+footer p{color:#AFB7C1}
 footer nav{display:flex;flex-direction:column;gap:8px}
 footer nav a{color:#fff;text-decoration:none;font-weight:600}
 footer nav a:hover{text-decoration:underline}
@@ -206,8 +207,8 @@ footer nav a:hover{text-decoration:underline}
 .foot-legal button{background:none;border:0;color:#fff;font:600 1rem "DM Sans",sans-serif;text-decoration:underline;cursor:pointer;padding:2px 0;text-align:left}
 .foot-base{max-width:1120px;margin:44px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);text-align:center;font-size:.9rem}
 .foot-base a{color:var(--areia)}
-#zap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--zap);border-color:var(--zap);box-shadow:0 12px 28px rgba(31,168,85,.4)}
-#zap:hover{background:#178544}
+#zap{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;background:var(--zap);border-color:var(--zap);box-shadow:0 12px 28px rgba(249,115,22,.4)}
+#zap:hover{background:#F97316}
 dialog{background:#EEF0F3;color:var(--tinta);border:1px solid var(--linha);border-radius:22px;max-width:520px;padding:32px;box-shadow:var(--sombra)}
 dialog::backdrop{background:rgba(34,49,43,.55);backdrop-filter:blur(3px)}
 #rolo{position:fixed;z-index:70;top:0;left:0;height:4px;width:100%;background:var(--areia);transform-origin:left;transform:scaleX(0)}
@@ -245,3 +246,28 @@ dialog::backdrop{background:rgba(34,49,43,.55);backdrop-filter:blur(3px)}
   main>section#hz{height:auto}
   .trava{position:static;height:auto;padding:36px 0;overflow-x:auto}
 }
+
+/* ---------- Páginas exclusivas (calculadora, catálogo, sobre) ---------- */
+.page-hero,.page-top{padding-top:150px;text-align:center}
+.page-voltar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px auto 0}
+.calc-secao{padding-top:8px}
+.teaser-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1020px;margin:8px auto 0}
+.teaser-card{display:flex;flex-direction:column;gap:8px;background:#EEF0F3;border:1px solid var(--linha);border-radius:var(--raio);padding:28px;text-decoration:none;color:var(--tinta);box-shadow:var(--sombra-pq);transition:transform .3s,box-shadow .3s,border-color .3s}
+.teaser-card:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--salvia)}
+.teaser-card b{font-size:1.2rem;color:var(--salvia-escura)}
+.teaser-card span{color:var(--tinta-suave)}
+.teaser-card em{font-style:normal;font-weight:800;color:var(--salvia-escura)}
+.teaser-ico{width:52px;height:52px;display:grid;place-items:center;border-radius:16px 16px 16px 5px;background:var(--salvia);color:#fff;font-size:1.4rem}
+.sobre-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;max-width:1020px;margin:26px auto 0}
+.sobre-cards>div{background:#EEF0F3;border:1px solid var(--linha);border-radius:var(--raio);padding:24px;box-shadow:var(--sombra-pq)}
+.sobre-cards b{color:var(--salvia-escura);font-size:1.05rem}
+.sobre-cards p{margin:6px 0 0;color:var(--tinta-suave)}
+.faq-lista{max-width:780px;margin:auto}
+.faq-lista details{background:#EEF0F3;border:1px solid var(--linha);border-radius:16px;padding:6px 22px;margin-bottom:12px;box-shadow:var(--sombra-pq)}
+.faq-lista summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-weight:800;padding:14px 0;font-size:1.05rem}
+.faq-lista summary::-webkit-details-marker{display:none}
+.faq-lista summary::after{content:"+";flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--salvia-clara);color:var(--salvia);font-size:1.3rem;font-weight:400;transition:transform .3s}
+.faq-lista details[open] summary::after{transform:rotate(45deg)}
+.faq-lista details p{color:var(--tinta-suave);margin:0 0 16px}
+.nav-link.ativo{background:var(--tinta);color:#fff}
+@media(max-width:860px){.page-hero,.page-top{padding-top:118px}}

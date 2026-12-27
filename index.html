@@ -6,108 +6,100 @@
 <meta name="description" content="Materiais de construção, calculadora de obra, catálogo, serviços e atendimento especializado em Foz do Iguaçu. Planeje, calcule e peça seu orçamento pelo WhatsApp.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#23272C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2323272C'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='%23FFFFFF' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FF7A1A'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='%2323272C' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <link href="style.css" rel="stylesheet">
 <link href="efeitos.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<link href="contemporaneo.css" rel="stylesheet">
+<link href="ofertas.css" rel="stylesheet">
 <link href="tema.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="responsivo.css" rel="stylesheet">
 </head>
 <body>
-<a class="pular" href="#calc">Ir para a calculadora</a>
-
+<a class="pular" href="calculadora.html">Ir para a calculadora</a>
 <header id="site-header">
   <div class="topbar" aria-hidden="false">
     <p><span class="topbar-dot" aria-hidden="true"></span><span id="topbar-txt">Calcule os materiais da sua obra em minutos</span></p>
-    <a href="#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
+    <a href="index.html#como-funciona">Ver como funciona <span aria-hidden="true">→</span></a>
   </div>
   <div class="navbar">
-    <a class="logo" href="#topo" aria-label="Consalter — início"><span class="logo-marca" aria-hidden="true">C</span><span class="logo-txt">consalter<small>Materiais de Construção</small></span></a>
+    <a class="logo" href="index.html" aria-label="Consalter — início"><span class="logo-marca" aria-hidden="true">C</span><span class="logo-txt">consalter<small>Materiais de Construção</small></span></a>
     <nav class="nav-pill" aria-label="Navegação principal">
+      <a class="nav-link" data-nav="home" href="index.html">Início</a>
       <div class="nav-item">
-        <a class="nav-link" href="#calc">Calculadora <span class="chev" aria-hidden="true">▾</span></a>
+        <a class="nav-link" data-nav="calc" href="calculadora.html">Calculadora <span class="chev" aria-hidden="true">▾</span></a>
         <div class="dropdown" role="menu">
-          <button data-go="parede">Construir uma parede</button>
-          <button data-go="piso">Assentar pisos</button>
-          <button data-go="fund">Fundação simples</button>
-          <button data-go="laje">Construir uma laje</button>
-          <button data-go="reboco">Rebocar uma parede</button>
-          <button data-go="pintura">Pintar um ambiente</button>
-          <button data-go="comodo">Cômodo completo</button>
-          <button data-go="muro">Construir um muro</button>
+          <button type="button" data-go="parede">Construir uma parede</button>
+          <button type="button" data-go="piso">Assentar pisos</button>
+          <button type="button" data-go="fund">Fundação simples</button>
+          <button type="button" data-go="laje">Construir uma laje</button>
+          <button type="button" data-go="reboco">Rebocar uma parede</button>
+          <button type="button" data-go="pintura">Pintar um ambiente</button>
+          <button type="button" data-go="comodo">Cômodo completo</button>
+          <button type="button" data-go="muro">Construir um muro</button>
         </div>
       </div>
       <div class="nav-item">
-        <a class="nav-link" href="#produtos">Produtos <span class="chev" aria-hidden="true">▾</span></a>
+        <a class="nav-link" data-nav="cat" href="catalogo.html">Catálogo <span class="chev" aria-hidden="true">▾</span></a>
         <div class="dropdown" role="menu">
-          <button data-cat="Cimentos">Cimentos e cal</button>
-          <button data-cat="Areias e britas">Areias e britas</button>
-          <button data-cat="Pisos e porcelanatos">Pisos e porcelanatos</button>
-          <button data-cat="Argamassas e rejuntes">Argamassas e rejuntes</button>
-          <button data-cat="Tintas">Tintas</button>
-          <button data-cat="Materiais hidráulicos">Hidráulica</button>
-          <button data-cat="Materiais elétricos">Elétrica</button>
-          <button data-cat="Ferramentas">Ferramentas</button>
+          <button type="button" data-cat="Cimentos">Cimentos e cal</button>
+          <button type="button" data-cat="Areias e britas">Areias e britas</button>
+          <button type="button" data-cat="Pisos e porcelanatos">Pisos e porcelanatos</button>
+          <button type="button" data-cat="Argamassas e rejuntes">Argamassas e rejuntes</button>
+          <button type="button" data-cat="Tintas">Tintas</button>
+          <button type="button" data-cat="Materiais hidráulicos">Hidráulica</button>
+          <button type="button" data-cat="Materiais elétricos">Elétrica</button>
+          <button type="button" data-cat="Ferramentas">Ferramentas</button>
         </div>
       </div>
-      <a class="nav-link" href="#servicos">Serviços</a>
-      <a class="nav-link" href="#faq">Dúvidas</a>
-      <a class="nav-link" href="#contato">Contato</a>
+      <a class="nav-link" data-nav="sobre" href="sobre.html">Sobre e Contato</a>
+      <a class="nav-link" data-nav="faq" href="faq.html">FAQ</a>
     </nav>
     <div class="nav-acoes">
-      <a class="nav-fale" href="#contato"><span aria-hidden="true">☺</span> Fale conosco</a>
-      <a class="btn btn-lima" href="#calc">Calcular obra</a>
+      <a class="nav-fale" href="sobre.html#contato"><span aria-hidden="true">☺</span> Fale conosco</a>
+      <a class="btn btn-laranja" href="calculadora.html">Calcular obra</a>
       <button id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
     </div>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#calc">Calculadora</a>
-    <a href="#produtos">Produtos</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#faq">Dúvidas</a>
-    <a href="#contato">Contato</a>
-    <a class="btn btn-lima" href="#calc">Calcular minha obra</a>
+    <a href="index.html">Início</a>
+    <a href="calculadora.html">Calculadora</a>
+    <a href="catalogo.html">Catálogo</a>
+      <a href="faq.html">FAQ</a>
+    <a href="sobre.html">Sobre e Contato</a>
+    <a href="sobre.html#servicos">Serviços</a>
+    <a href="faq.html">Dúvidas frequentes</a>
+    <a href="sobre.html#contato">Contato e mapa</a>
+    <a class="btn btn-laranja" href="calculadora.html">Calcular minha obra</a>
   </div>
 </header>
-
 <section class="hero" id="topo">
   <div class="hero-txt">
-    <p class="hero-badge">Orçamento sem compromisso</p>
     <h1>Do plano à entrega: <b>quando tudo se planeja, sua obra flui.</b></h1>
     <p class="hero-sub">Materiais das melhores marcas, calculadora gratuita e atendimento que entende de obra — em Foz do Iguaçu e região.</p>
-    <ul class="hero-checks">
-      <li>Calculadora de materiais</li>
-      <li>Catálogo com preços</li>
-      <li>Orçamento no WhatsApp</li>
-      <li>Entrega na obra</li>
-    </ul>
     <div class="acoes">
-      <a class="btn btn-lima btn-grande" href="#calc">Calcular minha obra</a>
-      <a class="btn btn-ghost" href="#produtos">Conhecer produtos</a>
+      <a class="btn btn-laranja btn-grande" href="calculadora.html">Calcular minha obra</a>
+      <a class="btn btn-ghost" href="catalogo.html">Conhecer produtos</a>
     </div>
-    <ul class="hero-provas">
-      <li><b>14</b> tipos de cálculo</li>
-      <li><b>12</b> produtos no catálogo</li>
-      <li><b>5</b> serviços para sua obra</li>
-    </ul>
   </div>
   <div class="hero-midia">
-    <div class="reel"><i class="on"><img src="loja.jpg" alt="Consalter Materiais de Construção"></i></div>
-    <div class="float-card fc-produto">
-      <img src="cimento-votoran.jpg" alt="Cimento Votoran">
-      <div><b>Cimento CP II</b><span>R$ 38,90 / saco</span></div>
+    <span class="hero-arco" aria-hidden="true"></span>
+    <span class="hero-pontos" aria-hidden="true"></span>
+    <div class="reel" aria-hidden="true">
+      <i class="on"><img src="assets/hero-obra.webp" alt="" loading="eager"></i>
+      <i><img src="assets/etapa-parede.webp" alt="" loading="lazy"></i>
+      <i><img src="assets/etapa-piso.webp" alt="" loading="lazy"></i>
+      <i><img src="assets/etapa-pintura.webp" alt="" loading="lazy"></i>
     </div>
-    <div class="float-card fc-orcamento">
-      <span class="fc-ico ok" aria-hidden="true">✓</span>
-      <div><b>Orçamento calculado</b><span>Lista completa em segundos</span></div>
-    </div>
-    <div class="float-card fc-pedido">
-      <span class="fc-ico zap" aria-hidden="true">✆</span>
-      <div><b>Pedido no WhatsApp</b><span>Envie com um toque</span></div>
-    </div>
+    <a class="hero-selo" href="calculadora.html" aria-label="Calcular minha obra">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="selo-circulo" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <text><textPath href="#selo-circulo">CONSALTER • PLANEJE • CALCULE • RECEBA • </textPath></text>
+      </svg>
+      <span class="hero-selo-seta" aria-hidden="true">↓</span>
+    </a>
   </div>
 </section>
 <div class="marcas" aria-label="Marcas trabalhadas pela Consalter">
@@ -118,43 +110,33 @@
 </div>
 
 <main>
-  <section class="full faixa-nums" aria-label="Números da Consalter">
-    <div class="nums">
-      <p><b data-n="14">14</b><span>tipos de cálculo</span></p>
-      <p><b data-n="10">10</b><span>categorias de produtos</span></p>
-      <p><b data-n="5">5</b><span>serviços para sua obra</span></p>
-    </div>
-  </section>
-
   <section class="areia">
-    <p class="eyebrow">Comece por aqui</p>
     <h2>O que você vai construir?</h2>
-    <p class="secao-sub">Escolha um caminho e a calculadora já abre com as medidas certas.</p>
+    <p class="secao-sub">Escolha um caminho — você vai direto para a calculadora, já com o tipo de obra certo.</p>
     <div class="casos">
-      <button data-go="muro">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M10 100H190M20 100V30H180V100M20 53H180M20 76H180M60 30V53M110 53V76M70 76V100M140 30V53"/></svg>
-        <span>Muro</span><small>Fechamento e fundação simples</small>
-      </button>
-      <button data-go="comodo">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M20 110V50L100 10L180 50V110ZM80 110V70H120V110M35 65H60V85H35ZM140 65H165V85H140Z"/></svg>
-        <span>Cômodo</span><small>Parede, reboco, piso e pintura</small>
-      </button>
-      <button data-go="piso">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M10 110L60 30H140L190 110ZM35 70H165M100 30V110M75 30L55 110M125 30L145 110"/></svg>
-        <span>Piso</span><small>Peças, argamassa e rejunte</small>
-      </button>
-    </div>
+  <button type="button" data-go="muro">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M10 100H190M20 100V30H180V100M20 53H180M20 76H180M60 30V53M110 53V76M70 76V100M140 30V53"/></svg>
+    <span>Muro</span><small>Fechamento e fundação simples</small>
+  </button>
+  <button type="button" data-go="comodo">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M20 110V50L100 10L180 50V110ZM80 110V70H120V110M35 65H60V85H35ZM140 65H165V85H140Z"/></svg>
+    <span>Cômodo</span><small>Parede, reboco, piso e pintura</small>
+  </button>
+  <button type="button" data-go="piso">
+    <svg viewBox="0 0 200 120" aria-hidden="true"><path pathLength="1" d="M10 110L60 30H140L190 110ZM35 70H165M100 30V110M75 30L55 110M125 30L145 110"/></svg>
+    <span>Piso</span><small>Peças, argamassa e rejunte</small>
+  </button>
+</div>
   </section>
 
   <section id="como-funciona" class="showcase-secao">
-    <p class="eyebrow">Como funciona</p>
     <h2>Simples assim: <b>planeje, calcule e receba.</b></h2>
     <p class="secao-sub">Veja em 30 segundos como a calculadora monta a sua lista de materiais.</p>
     <div class="showcase-card">
       <div class="video-wrap">
-        <video id="video-como" controls playsinline preload="metadata" poster="etapa-parede.webp" aria-label="Vídeo: como funciona a calculadora da Consalter">
-          <source src="como-funciona.mp4" type="video/mp4">
-          Seu navegador não suporta vídeo. <a href="#calc">Ir para a calculadora</a>
+        <video id="video-como" controls playsinline preload="metadata" poster="assets/etapa-parede.webp" aria-label="Vídeo: como funciona a calculadora da Consalter">
+          <source src="assets/como-funciona.mp4" type="video/mp4">
+          Seu navegador não suporta vídeo. <a href="calculadora.html">Ir para a calculadora</a>
         </video>
       </div>
       <div class="showcase-pills" role="tablist" aria-label="Etapas">
@@ -164,7 +146,7 @@
       </div>
       <p class="showcase-texto" id="showcase-texto" role="tabpanel" aria-live="polite">Escolha o tipo de obra e informe as medidas — a calculadora monta a lista de materiais.</p>
       <div class="showcase-acoes">
-        <a class="btn btn-lima" href="#calc">Calcular minha obra</a>
+        <a class="btn btn-laranja" href="calculadora.html">Calcular minha obra</a>
         <button type="button" class="btn btn-ghost" id="play-btn">▶ Assistir ao vídeo</button>
       </div>
     </div>
@@ -173,9 +155,9 @@
   <section class="escura full">
     <h2><b>Tudo o que a sua obra precisa</b> para sair do papel</h2>
     <div class="tabs" role="tablist" aria-label="Áreas da obra">
-      <button class="tab ativo" data-tab="estrutura" role="tab" aria-selected="true">Estrutura</button>
-      <button class="tab" data-tab="acabamento" role="tab" aria-selected="false">Acabamento</button>
-      <button class="tab" data-tab="entrega" role="tab" aria-selected="false">Entrega</button>
+      <button type="button" class="tab ativo" data-tab="estrutura" role="tab" aria-selected="true">Estrutura</button>
+      <button type="button" class="tab" data-tab="acabamento" role="tab" aria-selected="false">Acabamento</button>
+      <button type="button" class="tab" data-tab="entrega" role="tab" aria-selected="false">Entrega</button>
       <span class="tab-ind" aria-hidden="true"></span>
     </div>
     <div class="chips" id="chips"></div>
@@ -183,7 +165,6 @@
   </section>
 
   <section class="full etapas-secao" id="etapas" aria-label="Etapas da construção">
-    <p class="eyebrow">Etapas da obra</p>
     <h2>Da fundação ao acabamento</h2>
     <p class="secao-sub">Arraste para o lado ou use as setas. Toque em uma etapa para calcular os materiais.</p>
     <div class="etapas-nav">
@@ -202,74 +183,61 @@
     <p class="hz-dica">Toque em uma etapa para calcular — a página continua rolando normalmente.</p>
   </section>
 
-  <section id="calc" class="calc-secao">
-    <p class="eyebrow">Calculadora de materiais</p>
-    <h2>Quanto material a sua obra precisa?</h2>
-    <p class="secao-sub">Escolha o serviço, informe as medidas e receba a lista completa — com PDF e envio pelo WhatsApp.</p>
-    <div class="calc-card">
-      <ol class="passos" aria-label="Progresso do cálculo">
-        <li data-passo="1"><span>1</span>Tipo de obra</li>
-        <li data-passo="2"><span>2</span>Medidas</li>
-        <li data-passo="3"><span>3</span>Revisão</li>
-        <li data-passo="4"><span>4</span>Resultado</li>
-      </ol>
-      <progress id="prog" max="4" value="1" aria-label="Progresso da calculadora"></progress>
-      <div id="app" aria-live="polite"></div>
+  <section class="areia">
+    <h2>Calculadora e catálogo, cada um na sua página</h2>
+    <p class="secao-sub">Pela barra de menu você abre cada ferramenta no seu próprio espaço, sem rolar a página inteira.</p>
+    <div class="teaser-grid">
+      <a class="teaser-card" href="calculadora.html">
+        <span class="teaser-ico" aria-hidden="true">▤</span>
+        <b>Calculadora de materiais</b>
+        <span>Parede, piso, laje, fundação, pintura e mais — com PDF e WhatsApp.</span>
+        <em>Abrir calculadora →</em>
+      </a>
+      <a class="teaser-card" href="catalogo.html">
+        <span class="teaser-ico" aria-hidden="true">▦</span>
+        <b>Catálogo de produtos</b>
+        <span>Cimento, cal, areia, brita, pisos, tintas e muito mais, com foto, marca e preço médio.</span>
+        <em>Ver catálogo →</em>
+      </a>
     </div>
-    <p class="calc-nota">As quantidades são estimativas e devem ser confirmadas conforme as condições reais da obra. Estruturas como laje e fundação exigem projeto de profissional habilitado.</p>
   </section>
 
-  <section id="produtos" class="areia">
-    <p class="eyebrow">Catálogo</p>
-    <h2>Produtos</h2>
-    <p class="secao-sub">Busque pelo nome ou filtre por categoria. Preços médios de referência — confirme na loja. Não achou? Chame no WhatsApp.</p>
-    <div class="row filtros">
-      <label class="filtro-busca">Buscar produto<input id="busca" type="search" placeholder="Ex.: cimento, porcelanato, tinta" aria-label="Buscar produto"></label>
-      <label>Categoria<select id="cat" aria-label="Categoria"></select></label>
-    </div>
-    <div id="lista" class="grid"></div>
-    <details id="admin">
-      <summary>Área da loja: editar preços</summary>
-      <p>Os preços ficam salvos só neste navegador. Para valer para todos os clientes, cadastre-os em <code>dados.js</code>.</p>
-      <div id="precos" class="grid"></div>
-    </details>
-  </section>
-
-  <section id="servicos">
-    <p class="eyebrow">Serviços</p>
+  <section id="servicos-home">
     <h2>A gente ajuda em cada etapa</h2>
-    <p class="secao-sub">Mais do que vender material: ajudamos você a comprar certo.</p>
+    <p class="secao-sub">Mais do que vender material: ajudamos você a comprar certo. <a href="sobre.html#servicos">Ver tudo em Sobre e Contato →</a></p>
     <ul class="serv">
-      <li><span class="serv-ico" aria-hidden="true">◎</span><div><b>Orientação na escolha de materiais</b><p>Indicação do produto certo para cada etapa da obra.</p></div></li>
-      <li><span class="serv-ico" aria-hidden="true">✎</span><div><b>Auxílio no planejamento da obra</b><p>Medidas e quantidades pensadas antes da compra.</p></div></li>
-      <li><span class="serv-ico" aria-hidden="true">▤</span><div><b>Orçamentos personalizados</b><p>Lista completa com preços para comparar sem surpresa.</p></div></li>
-      <li><span class="serv-ico" aria-hidden="true">✆</span><div><b>Atendimento especializado</b><p>Quem entende de obra para tirar sua dúvida.</p></div></li>
-      <li><span class="serv-ico" aria-hidden="true">⌂</span><div><b>Entrega de materiais</b><p>Receba na sua obra, com região e prazo combinados.</p></div></li>
-    </ul>
+  <li><span class="serv-ico" aria-hidden="true">◎</span><div><b>Orientação na escolha de materiais</b><p>Indicação do produto certo para cada etapa da obra.</p></div></li>
+  <li><span class="serv-ico" aria-hidden="true">✎</span><div><b>Auxílio no planejamento da obra</b><p>Medidas e quantidades pensadas antes da compra.</p></div></li>
+  <li><span class="serv-ico" aria-hidden="true">▤</span><div><b>Orçamentos personalizados</b><p>Lista completa com preços para comparar sem surpresa.</p></div></li>
+  <li><span class="serv-ico" aria-hidden="true">✆</span><div><b>Atendimento especializado</b><p>Quem entende de obra para tirar sua dúvida.</p></div></li>
+  <li><span class="serv-ico" aria-hidden="true">⌂</span><div><b>Entrega de materiais</b><p>Receba na sua obra, com região e prazo combinados.</p></div></li>
+</ul>
   </section>
 
   <section id="faq" class="areia">
-    <p class="eyebrow">Dúvidas frequentes</p>
     <h2>Perguntas frequentes</h2>
-    <div id="perguntas"></div>
+    <div class="faq-lista"></div>
   </section>
 
-  <section id="contato">
-    <p class="eyebrow">Contato</p>
+  <section id="sobre">
+    <h2>Materiais certos, sem dor de cabeça</h2>
+    <p class="secao-sub">A Consalter Materiais de Construção atende Foz do Iguaçu e região com as melhores marcas, ajuda no planejamento da obra e entrega dos materiais no seu canteiro. <a href="sobre.html">Conhecer a loja →</a></p>
+  </section>
+
+  <section id="contato" class="areia">
     <h2>Fale com a Consalter</h2>
     <p class="secao-sub">Tire dúvidas, peça um orçamento ou venha nos visitar.</p>
     <div class="two contato-grid">
-      <div id="info"></div>
-      <form class="contato-form" id="form-contato">
-        <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
-        <label>Mensagem<textarea id="msg" rows="4" placeholder="Conte o que você vai construir…"></textarea></label>
-        <button class="btn" id="enviar" type="submit">Enviar pelo WhatsApp</button>
-        <p class="form-nota">Ao enviar, você continua a conversa no WhatsApp com a loja.</p>
-      </form>
-    </div>
+  <div id="info"></div>
+  <form class="contato-form" id="form-contato">
+    <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+    <label>Mensagem<textarea id="msg" rows="4" placeholder="Conte o que você vai construir…"></textarea></label>
+    <button class="btn" id="enviar" type="submit">Enviar pelo WhatsApp</button>
+    <p class="form-nota">Ao enviar, você continua a conversa no WhatsApp com a loja.</p>
+  </form>
+</div>
   </section>
 </main>
-
 <a id="zap" class="btn" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.1Z"/></svg>
   <span>WhatsApp</span>
@@ -278,29 +246,32 @@
 <footer>
   <div class="foot-grid foot-grid-bling">
     <div>
-      <a class="logo logo-foot" href="#topo"><span class="logo-marca" aria-hidden="true">C</span><span class="logo-txt">consalter<small>Materiais de Construção</small></span></a>
+      <a class="logo logo-foot" href="index.html"><span class="logo-marca" aria-hidden="true">C</span><span class="logo-txt">consalter<small>Materiais de Construção</small></span></a>
       <p>Materiais das melhores marcas e ajuda para planejar sua construção ou reforma em Foz do Iguaçu e região.</p>
+      <p><a class="foot-social" href="https://instagram.com/rcl_gomes1" target="_blank" rel="noopener" aria-label="Instagram da Consalter">◎ Instagram</a></p>
     </div>
     <nav aria-label="Navegação do rodapé">
       <b>Consalter</b>
-      <a href="#calc">Calculadora</a>
-      <a href="#produtos">Produtos</a>
-      <a href="#servicos">Serviços</a>
-      <a href="#contato">Contato</a>
+      <a href="index.html">Início</a>
+      <a href="calculadora.html">Calculadora</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="faq.html">FAQ</a>
+      <a href="sobre.html">Sobre e Contato</a>
     </nav>
     <div class="foot-col">
       <b>Serviços</b>
-      <a href="#servicos">Orientação de materiais</a>
-      <a href="#servicos">Planejamento da obra</a>
-      <a href="#servicos">Orçamentos personalizados</a>
-      <a href="#servicos">Entrega de materiais</a>
+      <a href="sobre.html#servicos">Orientação de materiais</a>
+      <a href="sobre.html#servicos">Planejamento da obra</a>
+      <a href="sobre.html#servicos">Orçamentos personalizados</a>
+      <a href="sobre.html#servicos">Entrega de materiais</a>
     </div>
     <div class="foot-col">
       <b>Ajuda</b>
-      <a href="#faq">Perguntas frequentes</a>
-      <button data-l="0">Política de privacidade</button>
-      <button data-l="1">Termos de uso</button>
-      <button data-l="2">Uso e autorização de imagem</button>
+      <a href="faq.html">Perguntas frequentes</a>
+      <a href="sobre.html#contato">Contato e mapa</a>
+      <button type="button" data-l="0">Política de privacidade</button>
+      <button type="button" data-l="1">Termos de uso</button>
+      <button type="button" data-l="2">Uso e autorização de imagem</button>
     </div>
   </div>
   <p class="foot-base">© 2026 Consalter Materiais de Construção. Todos os direitos reservados. · Feito por Rhuan Corral, GC-Tandem. <a href="https://instagram.com/rcl_gomes1" target="_blank" rel="noopener">@rcl_gomes1</a></p>
@@ -314,7 +285,7 @@
     <li><b>2. Informe as medidas</b><span>Comprimento, largura e altura — leva menos de um minuto.</span></li>
     <li><b>3. Receba a lista</b><span>Materiais, quantidades e total estimado, com PDF e envio pelo WhatsApp.</span></li>
   </ol>
-  <a class="btn btn-lima" href="#calc" onclick="document.getElementById('como-dlg').close()">Começar agora</a>
+  <a class="btn btn-laranja" href="calculadora.html" onclick="document.getElementById('como-dlg').close()">Começar agora</a>
 </dialog>
 
 <dialog id="dlg" aria-labelledby="dlg-titulo">
@@ -322,12 +293,10 @@
   <p></p>
   <button class="btn" onclick="document.getElementById('dlg').close()">Fechar</button>
 </dialog>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="dados.js"></script>
 <script src="app.js"></script>
 <script src="efeitos.js"></script>
-<script src="tema.js"></script>
-<script src="paginas.js"></script>
+<script src="contemporaneo.js"></script>
 </body>
 </html>

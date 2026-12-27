@@ -1,0 +1,121 @@
+/* Consalter — FAQ dedicado + otimização mobile (carregado por último) */
+
+/* ---------- Página de FAQ ---------- */
+.faq-busca-wrap{max-width:640px;margin:0 auto 28px}
+.faq-busca-label{display:block;font-weight:800;margin-bottom:8px}
+#faq-busca{font-size:1.05rem;padding:15px 20px;border-radius:999px;text-align:center}
+.faq-count{color:var(--tinta-suave);font-weight:600;margin:10px 0 0;font-size:.92rem;min-height:1.4em}
+.faq-acoes{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.faq-acoes .btn{min-height:44px;padding:10px 18px}
+.faq-lista details[hidden]{display:none}
+.faq-vazio{max-width:560px;margin:6px auto 0;background:#EEF0F3;border:1px solid var(--linha);border-radius:var(--raio);padding:32px 26px;box-shadow:var(--sombra-pq)}
+.faq-vazio h2{margin-bottom:8px}
+.faq-vazio p{color:var(--tinta-suave);margin:0 0 18px}
+.faq-teaser-cta{display:flex;justify-content:center;margin-top:6px}
+
+/* Navbar com 5 itens: respiro em telas médias */
+@media(max-width:1180px){
+  .nav-fale{display:none}
+  .nav-link{padding:9px 12px}
+  .navbar{gap:14px}
+}
+
+/* ---------- Tablet ---------- */
+@media(max-width:860px){
+  .hero-selo{right:4px}
+  .faq-busca-wrap{max-width:100%}
+}
+
+/* ---------- Mobile ---------- */
+@media(max-width:640px){
+  /* Evita zoom automático do iOS e garante alvos de toque confortáveis */
+  input,select,textarea{font-size:16px}
+  .btn{min-height:48px}
+  .btn-grande{min-height:54px}
+
+  /* Ritmo vertical mais enxuto */
+  main>section{padding:52px 18px}
+  main>section#hz{padding:0}
+  h1{font-size:2.15rem}
+  h2{font-size:1.65rem}
+  .secao-sub{font-size:1rem;margin-bottom:26px}
+  .page-hero,.page-top{padding-top:108px}
+
+  /* Hero: botões em coluna ocupando a largura */
+  .hero{padding:26px 18px 44px;gap:26px}
+  .hero h1{font-size:2.35rem}
+  .hero-sub{font-size:1.05rem}
+  .hero .reel{height:44svh}
+  .hero-selo{width:98px;height:98px;right:2px;bottom:-14px}
+  .hero-selo-seta{width:44px;height:44px}
+  .hero .acoes{flex-direction:column}
+  .hero .acoes .btn{width:100%;justify-content:center}
+
+  /* Grades em uma coluna só */
+  .casos,.teaser-grid,.serv,.sobre-cards,.grid{grid-template-columns:1fr}
+  .casos button{padding:22px 18px}
+  .casos svg{height:76px}
+  .teaser-card,.serv li{padding:22px}
+  .foot-grid-bling{grid-template-columns:1fr;gap:24px}
+
+  /* Calculadora: ações em coluna, cartão com respiro menor */
+  .calc-card{padding:20px 16px;border-radius:22px}
+  .passos{flex-wrap:wrap;justify-content:center;gap:8px 12px}
+  .passos li{font-size:.78rem}
+  .acoes-calc{flex-direction:column}
+  .acoes-calc .btn{width:100%;justify-content:center}
+  .opt{min-height:52px}
+  .checks label{min-height:48px;display:flex;align-items:center}
+  table{font-size:.88rem}
+  th,td{padding:10px}
+  .total-linha b{font-size:1.35rem}
+  .bumps-total{flex-direction:column;align-items:stretch;text-align:center}
+  .bump-add{margin-left:0;width:100%;justify-content:center}
+  .bump{min-height:52px}
+
+  /* Catálogo: filtros empilhados e botões em coluna */
+  .filtros{grid-template-columns:1fr}
+  .filtro-oferta{padding:4px 0 0;min-height:44px}
+  .card{padding:22px 18px}
+  .card-acoes{flex-direction:column}
+  .card-acoes .btn{width:100%;justify-content:center}
+  .mq-card{width:232px}
+
+  /* Etapas e showcase */
+  .fita button{width:78vw;height:400px}
+  .etapas-nav{gap:6px}
+  .seta-btn{width:42px;height:42px}
+  .showcase-card{padding:14px;border-radius:24px}
+  .s-pill{padding:11px 16px;font-size:.92rem;min-height:44px}
+  .showcase-acoes{flex-direction:column}
+  .showcase-acoes .btn{width:100%;justify-content:center}
+  .tabs{width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:1 0 auto;min-height:48px}
+  .chip{min-height:46px}
+
+  /* FAQ tocável */
+  .faq-lista summary{min-height:52px;padding:16px 0;font-size:1rem}
+  .faq-busca-wrap{margin-bottom:22px}
+  #faq-busca{text-align:left}
+
+  /* Menu mobile e rodapé com alvos maiores */
+  .mobile-menu a{min-height:50px;display:flex;align-items:center}
+  .foot-grid-bling nav a,.foot-col a,.foot-col button{min-height:42px;display:inline-flex;align-items:center}
+  footer{padding:48px 18px 30px}
+
+  /* Diálogos cabendo na tela */
+  dialog{width:calc(100vw - 24px);max-width:calc(100vw - 24px);padding:26px 20px 22px;max-height:calc(100dvh - 24px);overflow-y:auto}
+
+  /* Contato e mapa */
+  .contato-form,#info{padding:24px 20px}
+  #mapa iframe{height:300px}
+
+  /* WhatsApp flutuante menor, sem cobrir o conteúdo */
+  #zap{right:12px;padding:11px 16px;font-size:.92rem;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+
+  /* Topo mais compacto */
+  .topbar{font-size:.8rem;padding:0 12px}
+  .navbar{padding:0 14px;gap:12px}
+  .logo-marca{width:40px;height:40px}
+}
