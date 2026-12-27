@@ -29,3 +29,16 @@ const pais=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.ta
 document.querySelectorAll('main h2').forEach(h=>{h.classList.add('oculto');pais.observe(h.parentElement)});
 document.addEventListener('click',e=>{const img=e.target.closest('.add')?.closest('.card').querySelector('img');if(!img)return;const a=img.getBoundingClientRect(),b=bt.getBoundingClientRect(),v=img.cloneNode();v.className='voo';Object.assign(v.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});document.body.append(v);v.animate([{},{left:b.left+20+'px',top:b.top+'px',width:'40px',height:'40px',rotate:'360deg'}],{duration:750,easing:'cubic-bezier(.5,-.3,.6,1)'}).onfinish=()=>v.remove()},true);
 const arco=document.querySelector('.hero .reel');addEventListener('scroll',()=>{if(scrollY<innerHeight)arco.style.translate=`0 ${scrollY*0}px`},{passive:true})}
+// hero: reel de fotos, título por palavras, muro subindo e números contando
+(()=>{const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,hero=document.querySelector('.hero'),reel=hero.querySelector('.reel');
+[['porcelanato.jpg','Porcelanato'],['etapa-pintura.webp','Tintas'],['etapa-parede.webp','Cimento e areia']].forEach(([s,a])=>reel.insertAdjacentHTML('beforeend',`<i><img src="${s}" alt="${a}"></i>`));
+const fotos=[...reel.children];let n=0,timer;
+reel.insertAdjacentHTML('afterend','<div class="pontos">'+fotos.map((_,k)=>`<button type="button" aria-label="Foto ${k+1}"></button>`).join('')+'</div>');
+const pontos=[...reel.nextElementSibling.children];
+const ver=k=>{fotos.forEach((f,j)=>f.classList.toggle('sai',j===n&&k!==n));n=k;fotos.forEach((f,j)=>f.classList.toggle('v',j===k));pontos.forEach((p,j)=>p.classList.toggle('v',j===k))};
+const roda=()=>{clearInterval(timer);if(!calmo)timer=setInterval(()=>ver((n+1)%fotos.length),3500)};
+pontos.forEach((p,k)=>p.onclick=()=>{ver(k);roda()});ver(0);roda();
+let i=0;const h1=hero.querySelector('h1');
+[h1,...h1.querySelectorAll('*')].flatMap(e=>[...e.childNodes]).filter(t=>t.nodeType===3&&t.textContent.trim()).forEach(t=>t.replaceWith(...t.textContent.split(/(\s+)/).map(w=>{if(!w.trim())return w;const s=document.createElement('span');s.className='p';s.style.setProperty('--i',i++);s.textContent=w;return s})));
+hero.insertAdjacentHTML('beforeend','<div class="muro" aria-hidden="true">'+Array.from({length:24},(_,k)=>`<span style="animation-delay:${.5+k*.05}s"></span>`).join('')+'</div>');
+if(!calmo)hero.querySelectorAll('.hero-provas b').forEach(b=>{const fim=parseInt(b.textContent);if(!fim)return;let t0;const passo=t=>{t0??=t;const k=Math.min((t-t0)/1400,1);b.textContent=Math.round(fim*k);if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)})})();
