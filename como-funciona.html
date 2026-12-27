@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Como funciona a calculadora — Consalter Materiais de Construção</title>
+<meta name="description" content="Entenda por dentro a calculadora da Consalter: geometria, coeficientes técnicos, perdas, arredondamento e exemplos reais de parede, piso, laje e pintura.">
+<meta name="theme-color" content="#23272C">
+<link rel="canonical" href="https://consalter-materiais.vercel.app/como-funciona.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23FF7A1A%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27Arial%27 font-weight=%27800%27 font-size=%2734%27 fill=%27%2323272C%27 text-anchor=%27middle%27%3EC%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grafite:#23272C; --grafite-2:#20242A; --tinta:#1C1F24; --tinta-suave:#5F666F;
+  --papel:#E4E7EB; --card:#EEF0F3; --card-2:#F7F8FA; --linha:#C4CBD3;
+  --laranja:#FF7A1A; --laranja-forte:#EA580C; --laranja-texto:#C2410C; --laranja-clara:#FFE9D9;
+  --raio:22px; --sombra:0 18px 45px rgba(28,31,36,.16); --sombra-pq:0 6px 20px rgba(28,31,36,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.65 "DM Sans",Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:var(--laranja-texto)}
+::selection{background:var(--laranja);color:var(--grafite)}
+:focus-visible{outline:3px solid var(--laranja-forte);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.12;letter-spacing:-.02em;color:var(--tinta)}
+h2{font-size:clamp(1.55rem,3.4vw,2.15rem);margin:0 0 10px;font-weight:800}
+h3{font-size:1.12rem;margin:0 0 8px;font-weight:800}
+p{margin:0 0 14px}
+.sub{color:var(--tinta-suave);max-width:720px;font-size:1.05rem}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:800 .78rem Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--laranja-texto);margin-bottom:12px}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:99px;background:var(--laranja)}
+section{padding:64px 0 8px}
+section:first-of-type{padding-top:56px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(150deg,#2B3037,#1C1F24 70%);color:#EDEFF2;border-radius:0 0 36px 36px;padding:34px 0 58px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px circle at 82% 8%,rgba(255,122,26,.32),transparent 62%),radial-gradient(520px circle at 8% 95%,rgba(255,255,255,.08),transparent 60%)}
+.hero .wrap{position:relative}
+.topo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:42px}
+.marca{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none}
+.marca-b{width:46px;height:46px;display:grid;place-items:center;background:var(--laranja);color:var(--grafite);font:900 1.4rem Archivo,sans-serif;border-radius:14px 14px 14px 5px}
+.marca small{display:block;font:700 .6rem Archivo,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#9AA3AD}
+.marca b{font:800 1.25rem Archivo,sans-serif;letter-spacing:-.02em;line-height:1.05}
+.topo .acoes{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font:800 .95rem "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s}
+.btn-laranja{background:var(--laranja);color:var(--grafite);box-shadow:0 10px 26px rgba(255,122,26,.35)}
+.btn-laranja:hover{background:#FF8A3D;transform:translateY(-1px)}
+.btn-ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-escuro{background:var(--grafite);color:#fff}
+.btn-escuro:hover{background:#343B43}
+.hero h1{color:#fff;font-size:clamp(2.1rem,5.2vw,3.4rem);font-weight:900;max-width:760px;margin:0 0 16px}
+.hero h1 em{font-style:normal;color:var(--laranja)}
+.hero .lead{color:#C6CCD4;font-size:1.12rem;max-width:640px;margin-bottom:26px}
+.hero-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#E7EAEE;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem}
+.chip b{color:var(--laranja)}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:end}
+.hero-mini{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--raio);padding:22px;backdrop-filter:blur(6px)}
+.hero-mini h3{color:#fff}
+.hero-mini p{color:#B9C0C9;margin:0;font-size:.95rem}
+.hero-mini .num{font:900 2rem Archivo,sans-serif;color:var(--laranja);line-height:1}
+
+/* ---------- Índice ---------- */
+.indice{position:sticky;top:0;z-index:20;background:rgba(228,231,235,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha);margin-top:18px;overflow-x:clip}
+.indice .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.indice .wrap::-webkit-scrollbar{display:none}
+.indice a{flex:none;text-decoration:none;color:var(--tinta);font-weight:800;font-size:.92rem;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid var(--linha)}
+.indice a:hover{background:var(--laranja-clara);border-color:var(--laranja)}
+
+/* ---------- Cards e grades ---------- */
+.grid{display:grid;gap:18px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);padding:26px 24px;box-shadow:var(--sombra-pq)}
+.card p{color:var(--tinta-suave);margin:0;font-size:.97rem}
+.passo-num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--grafite);color:#fff;font:900 1.2rem Archivo,sans-serif;margin-bottom:16px;position:relative}
+.passo-num::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(255,122,26,.55)}
+.card.destaque{background:var(--grafite-2);border-color:#343B43}
+.card.destaque h3{color:#fff}
+.card.destaque p{color:#AEB6C0}
+.formula{display:block;margin-top:14px;background:#14171B;color:#FFD9B8;border:1px solid #343B43;border-radius:14px;padding:12px 16px;font:700 .92rem "DM Sans",sans-serif}
+.formula b{color:var(--laranja)}
+.icone{width:52px;height:52px;border-radius:16px;background:var(--laranja);display:grid;place-items:center;margin-bottom:16px}
+.icone svg{width:28px;height:28px;stroke:var(--grafite);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Tabela ---------- */
+.tabela{overflow-x:auto;border:1px solid var(--linha);border-radius:var(--raio);background:var(--card);box-shadow:var(--sombra-pq);max-width:100%}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{text-align:left;padding:15px 20px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{background:var(--grafite);color:#fff;font:800 .85rem Archivo,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800;white-space:nowrap}
+td .coef{display:inline-block;background:var(--laranja-clara);color:var(--laranja-texto);font-weight:800;border-radius:8px;padding:2px 10px;white-space:nowrap}
+.nota{color:var(--tinta-suave);font-size:.92rem;margin-top:12px}
+
+/* ---------- Abas de fórmulas ---------- */
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.aba{border:1px solid var(--linha);background:var(--card);color:var(--tinta);font:800 .95rem "DM Sans",sans-serif;padding:12px 20px;border-radius:999px;cursor:pointer;min-height:48px}
+.aba:hover{border-color:var(--laranja)}
+.aba.ativa{background:var(--grafite);color:#fff;border-color:var(--grafite)}
+.painel{display:none}
+.painel.ativo{display:block}
+.painel .card{padding:30px}
+.painel ol{margin:8px 0 0;padding-left:22px;color:var(--tinta-suave)}
+.painel li{margin-bottom:8px}
+.painel li b{color:var(--tinta)}
+code.eq{background:#14171B;color:#FFD9B8;border-radius:8px;padding:2px 9px;font:700 .9em "DM Sans",sans-serif;white-space:normal;overflow-wrap:anywhere}
+
+/* ---------- Perdas / simulador ---------- */
+.perdas{background:linear-gradient(150deg,#2B3037,#1C1F24);border-radius:32px;color:#EDEFF2;padding:38px 34px;box-shadow:var(--sombra)}
+.perdas h2{color:#fff}
+.perdas .sub{color:#AEB6C0}
+.sim{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--raio);padding:26px;margin-top:24px}
+.sim label{font-weight:800;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.sim .valor{background:var(--laranja);color:var(--grafite);font:900 1.05rem Archivo,sans-serif;border-radius:999px;padding:6px 18px}
+input[type=range]{width:100%;margin:20px 0 6px;accent-color:var(--laranja);height:36px;cursor:pointer}
+.sim-marcas{display:flex;justify-content:space-between;color:#8E97A2;font-size:.82rem;font-weight:700}
+@media(max-width:640px){.sim-marcas{flex-wrap:wrap;gap:4px 12px}.sim-marcas span{white-space:normal}}
+.sim-resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.sim-res{background:#14171B;border:1px solid #343B43;border-radius:18px;padding:18px;text-align:center}
+.sim-res .n{font:900 1.7rem Archivo,sans-serif;color:var(--laranja);line-height:1.1}
+.sim-res .l{color:#AEB6C0;font-size:.88rem;font-weight:700;margin-top:4px}
+.sim-res .base{color:#6E7784;font-size:.8rem}
+.lista-sim{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.lista-sim .caixa{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:20px 22px}
+.lista-sim h3{color:#fff;font-size:1rem}
+.lista-sim ul{margin:6px 0 0;padding-left:20px;color:#B9C0C9}
+.lista-sim li{margin-bottom:6px}
+.tag-sim{display:inline-block;font:800 .72rem Archivo,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.tag-sim.ok{background:rgba(255,122,26,.18);color:#FFB27A;border:1px solid rgba(255,122,26,.4)}
+.tag-sim.nao{background:rgba(255,255,255,.08);color:#AEB6C0;border:1px solid rgba(255,255,255,.18)}
+
+/* ---------- Exemplos ---------- */
+.exemplo{background:var(--card);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra-pq)}
+.exemplo header{background:var(--grafite);color:#fff;padding:20px 24px;display:flex;align-items:center;gap:14px}
+.exemplo header .rot{font:900 1.5rem Archivo,sans-serif;color:var(--laranja)}
+.exemplo header h3{color:#fff;margin:0}
+.exemplo header small{display:block;color:#9AA3AD;font-weight:600}
+.exemplo .corpo{padding:22px 24px}
+.exemplo ul{list-style:none;margin:0;padding:0}
+.exemplo li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--linha);color:var(--tinta-suave)}
+.exemplo li:last-child{border-bottom:0}
+.exemplo li b{color:var(--tinta);white-space:nowrap}
+.exemplo .total{display:flex;justify-content:space-between;align-items:center;background:var(--laranja-clara);border:1px solid var(--laranja);border-radius:14px;padding:12px 18px;margin-top:14px;font-weight:800}
+.exemplo .total b{font:900 1.15rem Archivo,sans-serif;color:var(--laranja-texto)}
+
+/* ---------- Arredondamento / aviso ---------- */
+.aviso{display:flex;gap:18px;background:var(--grafite-2);color:#D8DCE2;border-radius:var(--raio);padding:28px;box-shadow:var(--sombra)}
+.aviso .icone{flex:none;margin:0}
+.aviso h3{color:#fff}
+.aviso p{color:#AEB6C0;margin:0}
+.aviso p+p{margin-top:8px}
+
+/* ---------- FAQ ---------- */
+details{background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:6px 24px;margin-bottom:12px;box-shadow:var(--sombra-pq)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-weight:800;padding:16px 0;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--laranja-clara);color:var(--laranja-texto);font-size:1.3rem;font-weight:400;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--tinta-suave);margin:0 0 18px}
+
+/* ---------- CTA / rodapé ---------- */
+.cta{background:linear-gradient(140deg,var(--laranja),#FF8A3D);border-radius:32px;padding:44px 38px;text-align:center;color:var(--grafite);box-shadow:0 20px 45px rgba(255,122,26,.35);margin:64px 0 0}
+.cta h2{color:var(--grafite)}
+.cta p{max-width:560px;margin:0 auto 24px;font-weight:600}
+.cta .btn{background:var(--grafite);color:#fff}
+.cta .btn:hover{background:#343B43}
+footer{padding:44px 0 54px;color:var(--tinta-suave);font-size:.92rem}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--linha);padding-top:26px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@supports not (overflow:clip){body{overflow-x:hidden}.indice{overflow-x:hidden}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  section{padding:44px 0 4px}
+  .g4,.g3,.g2,.sim-resultados,.lista-sim{grid-template-columns:1fr}
+  .perdas{padding:28px 20px;border-radius:24px}
+  .cta{padding:34px 22px;border-radius:24px}
+  .hero{padding-bottom:40px}
+  .topo .acoes{margin-left:0}
+  .btn{min-height:52px}
+}
+@media print{
+  .indice,.topo .acoes,.cta .btn,.btn-ghost{display:none!important}
+  body{background:#fff}
+  .hero,.perdas,.aviso{break-inside:avoid}
+  .card,.exemplo,details{break-inside:avoid;box-shadow:none}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topo">
+      <a class="marca" href="index.html" aria-label="Consalter — início">
+        <span class="marca-b" aria-hidden="true">C</span>
+        <span><b>consalter</b><small>Materiais de Construção</small></span>
+      </a>
+      <div class="acoes">
+        <a class="btn btn-ghost" href="calculadora.html">Abrir a calculadora</a>
+        <button class="btn btn-laranja" type="button" onclick="window.print()">Imprimir / salvar PDF</button>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow" style="color:#FFB27A">Por dentro da calculadora</span>
+        <h1>Como a calculadora transforma <em>medidas</em> em lista de materiais</h1>
+        <p class="lead">Sem mágica: geometria, coeficientes técnicos e uma margem de segurança para as perdas. Nesta página você vê cada fórmula, cada número — e pode testar o efeito das perdas com um controle deslizante.</p>
+        <div class="hero-chips">
+          <span class="chip"><b>14</b> tipos de cálculo</span>
+          <span class="chip"><b>10%</b> de perda padrão</span>
+          <span class="chip">Arredonda <b>sempre para cima</b></span>
+        </div>
+      </div>
+      <aside class="hero-mini" aria-label="Resumo rápido">
+        <p class="num">1,10×</p>
+        <h3>A margem de segurança</h3>
+        <p>Com a perda padrão de 10%, tudo o que pode quebrar, cortar ou sobrar na betoneira já entra multiplicado por 1,10 — antes mesmo do arredondamento para cima.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<nav class="indice" aria-label="Índice da explicação">
+  <div class="wrap">
+    <a href="#fluxo">1 · Fluxo</a>
+    <a href="#geometria">2 · Geometria</a>
+    <a href="#coeficientes">3 · Coeficientes</a>
+    <a href="#formulas">4 · Fórmulas</a>
+    <a href="#perdas">5 · Perdas</a>
+    <a href="#exemplos">6 · Exemplos reais</a>
+    <a href="#limitacoes">7 · Limitações</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- 1 FLUXO -->
+  <section id="fluxo" class="reveal">
+    <span class="eyebrow">Passo a passo</span>
+    <h2>Quatro passos, menos de um minuto</h2>
+    <p class="sub">A calculadora foi desenhada para ser usada no celular, dentro da loja ou na obra. Cada etapa alimenta a seguinte — e nada é calculado antes de você revisar.</p>
+    <div class="grid g4" style="margin-top:26px">
+      <article class="card">
+        <div class="passo-num" aria-hidden="true">1</div>
+        <h3>Tipo de obra</h3>
+        <p>Você escolhe o serviço: parede, reboco, piso, laje, fundação, pintura, cômodo completo — ou monta um cálculo personalizado marcando várias etapas.</p>
+      </article>
+      <article class="card">
+        <div class="passo-num" aria-hidden="true">2</div>
+        <h3>Medidas</h3>
+        <p>Comprimento, largura, altura, espessuras, tamanho da peça, demãos… Os campos mudam conforme o serviço, com valores padrão sensatos já preenchidos.</p>
+      </article>
+      <article class="card">
+        <div class="passo-num" aria-hidden="true">3</div>
+        <h3>Revisão</h3>
+        <p>Uma tabela mostra tudo o que você informou. Errou uma medida? Volta e corrige antes de gerar — o cálculo só roda depois da sua confirmação.</p>
+      </article>
+      <article class="card destaque">
+        <div class="passo-num" aria-hidden="true">4</div>
+        <h3>Resultado</h3>
+        <p>Lista de materiais com quantidades, preços estimados e total. Dá para baixar em PDF, compartilhar ou enviar direto para a loja pelo WhatsApp.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2 GEOMETRIA -->
+  <section id="geometria" class="reveal">
+    <span class="eyebrow">Primeira camada</span>
+    <h2>Geometria: da medida à área e ao volume</h2>
+    <p class="sub">Antes de qualquer material, a calculadora monta a forma do serviço. É geometria básica de obra — a mesma que um mestre de obras faz no papel.</p>
+    <div class="grid g3" style="margin-top:26px">
+      <article class="card">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M9 5v7M15 12v7"/></svg></span>
+        <h3>Parede e reboco</h3>
+        <p>Área da face = comprimento × altura. No reboco, você informa a área total somando todas as faces a rebocar.</p>
+        <span class="formula">área = <b>comprimento × altura</b></span>
+      </article>
+      <article class="card">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span>
+        <h3>Piso, contrapiso e laje</h3>
+        <p>Área do ambiente = comprimento × largura. Para laje e calçada, multiplica ainda pela espessura do concreto para virar volume.</p>
+        <span class="formula">volume = <b>área × espessura</b></span>
+      </article>
+      <article class="card">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M2 21h20M10 21v-6h4v6"/></svg></span>
+        <h3>Cômodo, cozinha e banheiro</h3>
+        <p>Usa o perímetro das quatro paredes: 2 × (comprimento + largura), multiplicado pela altura. O piso usa a área do chão.</p>
+        <span class="formula">perímetro = <b>2 × (comp. + larg.)</b></span>
+      </article>
+      <article class="card">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 21h14"/><path d="M8 21v-8M16 21v-8M8 13h8"/></svg></span>
+        <h3>Fundação e muro</h3>
+        <p>A viga de fundação é um paralelepípedo: comprimento × largura × altura. No muro, soma a parede, a fundação e os pilares a cada 2,5 m.</p>
+        <span class="formula">volume = <b>comp. × larg. × altura</b></span>
+      </article>
+      <article class="card">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h16M12 4v16" stroke-dasharray="3 3"/></svg></span>
+        <h3>Desconto de portas e janelas</h3>
+        <p>Em pintura, revestimento, cômodo e banheiro, cada porta tira 1,68 m² e cada janela, 1,2 m² da área a trabalhar.</p>
+        <span class="formula">porta <b>−1,68 m²</b> · janela <b>−1,2 m²</b></span>
+      </article>
+      <article class="card destaque">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20L20 4M4 4h16v16"/></svg></span>
+        <h3>Área × volume</h3>
+        <p>Serviços de superfície (parede, piso, pintura) trabalham em m². Serviços de massa (concreto, argamassa, reboco) trabalham em m³ — a espessura é a ponte entre os dois.</p>
+        <span class="formula">m³ = <b>m² × espessura (m)</b></span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 3 COEFICIENTES -->
+  <section id="coeficientes" class="reveal">
+    <span class="eyebrow">Segunda camada</span>
+    <h2>Coeficientes técnicos: o coração do cálculo</h2>
+    <p class="sub">Cada material tem uma taxa de consumo por m² ou por m³ — valores médios de referência usados na construção (base TCPO/SINAPI e fabricantes). São eles que convertem volume em sacos, latas e quilos.</p>
+    <div class="tabela" style="margin-top:26px" role="region" aria-label="Tabela de coeficientes técnicos">
+      <table>
+        <thead><tr><th>Material</th><th>Coeficiente</th><th>O que ele significa na prática</th></tr></thead>
+        <tbody>
+          <tr><td>Cimento</td><td><span class="coef">1.400 kg/m³</span></td><td>Densidade para converter o volume em sacos de 50 kg.</td></tr>
+          <tr><td>Cal hidratada</td><td><span class="coef">600 kg/m³</span></td><td>Idem, em sacos de 20 kg, quando o traço leva cal.</td></tr>
+          <tr><td>Areia (volume seco)</td><td><span class="coef">× 1,3</span></td><td>A areia “incha” seca e solta: para 1 m³ de argamassa, compram-se 1,3 m³.</td></tr>
+          <tr><td>Concreto (volume seco)</td><td><span class="coef">× 1,52</span></td><td>Compensa os vazios entre brita e areia ao virar concreto.</td></tr>
+          <tr><td>Argamassa colante</td><td><span class="coef">5 ou 8 kg/m²</span></td><td>5 kg/m² para peças de até 45 cm; 8 kg/m² para peças maiores.</td></tr>
+          <tr><td>Rejunte</td><td><span class="coef">densidade 1,6</span></td><td>Calculado pelo perímetro da peça, espessura e largura da junta.</td></tr>
+          <tr><td>Aço na laje</td><td><span class="coef">80 kg/m³</span></td><td>Estimativa de ferragem por volume de concreto da laje.</td></tr>
+          <tr><td>Aço na fundação</td><td><span class="coef">60 kg/m³</span></td><td>Estimativa de ferragem da viga de fundação.</td></tr>
+          <tr><td>Impermeabilizante</td><td><span class="coef">3 kg/m²</span></td><td>No banheiro, incluindo rodapé de 30 cm nas paredes.</td></tr>
+          <tr><td>Selador</td><td><span class="coef">1 L / 10 m²</span></td><td>Preparação da parede antes da tinta.</td></tr>
+          <tr><td>Porta / janela</td><td><span class="coef">1,68 / 1,2 m²</span></td><td>Área descontada de pintura e revestimento.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="nota">Esses coeficientes ficam em um único arquivo de dados da loja (<b>dados.js</b>) — ajustar um número ali muda o cálculo inteiro, sem mexer nas fórmulas.</p>
+  </section>
+
+  <!-- 4 FÓRMULAS -->
+  <section id="formulas" class="reveal">
+    <span class="eyebrow">Terceira camada</span>
+    <h2>As fórmulas, serviço por serviço</h2>
+    <p class="sub">Toque em cada serviço para ver a conta completa. Repare que <b>p</b> aparece em quase todas: é o fator de perda (1,10 com 10%).</p>
+    <div class="abas" role="tablist" aria-label="Serviços" style="margin-top:24px">
+      <button class="aba ativa" type="button" role="tab" aria-selected="true" data-aba="parede">Parede e blocos</button>
+      <button class="aba" type="button" role="tab" aria-selected="false" data-aba="concreto">Concreto</button>
+      <button class="aba" type="button" role="tab" aria-selected="false" data-aba="piso">Piso e rejunte</button>
+      <button class="aba" type="button" role="tab" aria-selected="false" data-aba="pintura">Pintura</button>
+    </div>
+
+    <div class="painel ativo" data-painel="parede" role="tabpanel">
+      <article class="card">
+        <h3>Alvenaria: blocos + argamassa de assentamento</h3>
+        <ol>
+          <li><b>Quantidade de blocos:</b> cada bloco ocupa <code class="eq">(larg. + 1 cm) × (alt. + 1 cm)</code> — esse 1 cm é a junta de argamassa. Blocos = área ÷ área do bloco, × <b>p</b>.</li>
+          <li><b>Volume de argamassa:</b> volume total da parede <b>menos</b> o volume dos blocos. O que sobra é argamassa nas juntas: <code class="eq">área × espessura × (1 − ocupação dos blocos) × p</code>.</li>
+          <li><b>Traço:</b> você escolhe <b>1:2:8</b>, <b>1:1:6</b> (cimento:cal:areia) ou <b>argamassa industrializada</b>. O volume seco (× 1,3) é dividido pelas partes do traço e convertido em sacos.</li>
+        </ol>
+        <span class="formula">ex.: parede 5 × 2,8 m → <b>193 blocos</b> · 0,10 m³ de argamassa · 1 saco de cimento + 1 de cal</span>
+      </article>
+    </div>
+
+    <div class="painel" data-painel="concreto" role="tabpanel">
+      <article class="card">
+        <h3>Concreto: laje, fundação, calçada e muro</h3>
+        <ol>
+          <li><b>Volume:</b> área × espessura (laje/calçada) ou comprimento × largura × altura (fundação).</li>
+          <li><b>Volume seco:</b> multiplica por <b>1,52</b> para compensar os vazios entre as pedras, × <b>p</b>.</li>
+          <li><b>Traço fixo 1:2:3:</b> 1 parte de cimento, 2 de areia, 3 de brita. O cimento vira sacos de 50 kg.</li>
+          <li><b>Aço e fôrma:</b> laje leva 80 kg de aço por m³ e fôrma igual à área; fundação, 60 kg/m³.</li>
+        </ol>
+        <span class="formula">ex.: laje 5 × 4 m × 8 cm → <b>13 sacos de cimento</b> · 0,90 m³ areia · 1,34 m³ brita · 128 kg aço</span>
+      </article>
+    </div>
+
+    <div class="painel" data-painel="piso" role="tabpanel">
+      <article class="card">
+        <h3>Piso: peças, colante e rejunte</h3>
+        <ol>
+          <li><b>Piso:</b> área × <b>p</b>, vendido por m² (a embalagem manda na compra real — a loja confere).</li>
+          <li><b>Argamassa colante:</b> 5 kg/m² se a maior lado da peça for até 45 cm; <b>8 kg/m²</b> acima disso, em sacos de 20 kg.</li>
+          <li><b>Rejunte:</b> depende do perímetro da peça, da espessura dela e da largura da junta — peça menor e junta mais larga gastam mais.</li>
+        </ol>
+        <span class="formula">ex.: piso 5 × 4 m, peças 60 × 60 → <b>22 m²</b> · 9 sacos de colante · 3 kg de rejunte</span>
+      </article>
+    </div>
+
+    <div class="painel" data-painel="pintura" role="tabpanel">
+      <article class="card">
+        <h3>Pintura: área líquida × demãos ÷ rendimento</h3>
+        <ol>
+          <li><b>Área líquida:</b> paredes menos portas (1,68 m²) e janelas (1,2 m²).</li>
+          <li><b>Tinta:</b> área × demãos ÷ rendimento (m²/L por demão, vem da lata) = litros → latas de 18 L.</li>
+          <li><b>Selador:</b> 1 litro para cada 10 m² de parede.</li>
+        </ol>
+        <span class="formula">ex.: 4 paredes de 5 × 2,8 m, 2 demãos → <b>1 lata de 18 L</b> · 5,32 L de selador</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5 PERDAS -->
+  <section id="perdas" class="reveal">
+    <div class="perdas">
+      <span class="eyebrow" style="color:#FFB27A">A margem de segurança</span>
+      <h2>Perdas: por que comprar um pouco a mais?</h2>
+      <p class="sub">Obra real desperdiça: peça quebra no transporte, corte de piso em diagonal, sobra na betoneira, argamassa que cai da colher. O campo <b style="color:#fff">“Perdas (%)”</b> vem com <b style="color:#fff">10%</b> — o usual — e a ajuda no campo sugere <b style="color:#fff">15% para piso em diagonal</b>. Arraste o controle e veja o efeito:</p>
+
+      <div class="sim">
+        <label for="perda-range">Perdas da obra <span class="valor" id="perda-valor">10%</span></label>
+        <input type="range" id="perda-range" min="0" max="20" step="1" value="10" aria-describedby="perda-ajuda">
+        <div class="sim-marcas" aria-hidden="true"><span>0% · obra perfeita</span><span>10% · padrão</span><span>15% · diagonal</span><span>20% · folga máx.</span></div>
+        <p id="perda-ajuda" style="color:#8E97A2;font-size:.88rem;margin:10px 0 0">Exemplos fixos: parede 5 × 2,8 m (bloco 9×19×39) e piso 5 × 4 m (peças 60 × 60 cm).</p>
+        <div class="sim-resultados" role="status" aria-live="polite">
+          <div class="sim-res"><div class="n" id="sim-blocos">193</div><div class="l">blocos na parede</div><div class="base" id="sim-blocos-base">sem perda: 175</div></div>
+          <div class="sim-res"><div class="n" id="sim-piso">22,0 m²</div><div class="l">de piso</div><div class="base" id="sim-piso-base">sem perda: 20,0 m²</div></div>
+          <div class="sim-res"><div class="n" id="sim-colante">9 sacos</div><div class="l">de argamassa colante</div><div class="base" id="sim-colante-base">sem perda: 8 sacos</div></div>
+        </div>
+        <div class="lista-sim">
+          <div class="caixa">
+            <span class="tag-sim ok">A perda se aplica</span>
+            <h3>Onde entra a margem</h3>
+            <ul>
+              <li>Blocos e tijolos</li>
+              <li>Argamassa de assentamento e reboco</li>
+              <li>Concreto (cimento, areia e brita)</li>
+              <li>Piso, revestimento, colante e rejunte</li>
+            </ul>
+          </div>
+          <div class="caixa">
+            <span class="tag-sim nao">Não se aplica</span>
+            <h3>Onde fica a quantidade líquida</h3>
+            <ul>
+              <li>Tinta e selador</li>
+              <li>Aço da laje e da fundação</li>
+              <li>Fôrma de madeira</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p style="color:#AEB6C0;margin:22px 0 0">E tem a <b style="color:#fff">segunda margem</b>: o arredondamento. Sacos, latas, quilos e unidades são sempre arredondados <b style="color:#fff">para cima</b> — ninguém compra 0,4 saco de cimento. Areia, brita e piso arredondam para duas casas, também para cima.</p>
+    </div>
+  </section>
+
+  <!-- 6 EXEMPLOS -->
+  <section id="exemplos" class="reveal">
+    <span class="eyebrow">Mão na massa</span>
+    <h2>Exemplos reais, com os números da calculadora</h2>
+    <p class="sub">Quatro obras pequenas, com perda de 10%. É exatamente assim que a lista sai para você no site.</p>
+    <div class="grid g2" style="margin-top:26px">
+      <article class="exemplo">
+        <header><span class="rot">A</span><span><h3>Parede de alvenaria</h3><small>5,0 × 2,8 m · bloco cerâmico 9×19×39 · traço 1:2:8</small></span></header>
+        <div class="corpo">
+          <ul>
+            <li><span>Área da parede</span><b>14,0 m²</b></li>
+            <li><span>Blocos (com 10% de perda)</span><b>193 un.</b></li>
+            <li><span>Argamassa de assentamento</span><b>0,10 m³</b></li>
+            <li><span>Cimento 50 kg</span><b>1 saco</b></li>
+            <li><span>Cal 20 kg</span><b>1 saco</b></li>
+            <li><span>Areia média</span><b>0,10 m³</b></li>
+          </ul>
+          <div class="total"><span>Margem de perda embutida</span><b>+10%</b></div>
+        </div>
+      </article>
+      <article class="exemplo">
+        <header><span class="rot">B</span><span><h3>Assentar piso</h3><small>5,0 × 4,0 m · peças 60 × 60 cm · junta de 2 mm</small></span></header>
+        <div class="corpo">
+          <ul>
+            <li><span>Área do ambiente</span><b>20,0 m²</b></li>
+            <li><span>Piso (com 10% de perda)</span><b>22,0 m²</b></li>
+            <li><span>Argamassa colante 20 kg (8 kg/m²)</span><b>9 sacos</b></li>
+            <li><span>Rejunte</span><b>3 kg</b></li>
+          </ul>
+          <div class="total"><span>Em diagonal, use</span><b>15% de perda</b></div>
+        </div>
+      </article>
+      <article class="exemplo">
+        <header><span class="rot">C</span><span><h3>Laje de concreto</h3><small>5,0 × 4,0 m × 8 cm · traço 1:2:3</small></span></header>
+        <div class="corpo">
+          <ul>
+            <li><span>Concreto</span><b>1,60 m³</b></li>
+            <li><span>Cimento 50 kg</span><b>13 sacos</b></li>
+            <li><span>Areia média</span><b>0,90 m³</b></li>
+            <li><span>Brita 1</span><b>1,34 m³</b></li>
+            <li><span>Aço (80 kg/m³)</span><b>128 kg</b></li>
+            <li><span>Fôrma de madeira</span><b>20,0 m²</b></li>
+          </ul>
+          <div class="total"><span>Margem de perda embutida</span><b>+10%</b></div>
+        </div>
+      </article>
+      <article class="exemplo">
+        <header><span class="rot">D</span><span><h3>Pintura de ambiente</h3><small>4 paredes de 5,0 × 2,8 m · 1 porta + 1 janela · 2 demãos</small></span></header>
+        <div class="corpo">
+          <ul>
+            <li><span>Área bruta das paredes</span><b>56,0 m²</b></li>
+            <li><span>Desconto (porta + janela)</span><b>−2,88 m²</b></li>
+            <li><span>Área líquida a pintar</span><b>53,12 m²</b></li>
+            <li><span>Tinta 18 L (rend. 10 m²/L/demão)</span><b>1 lata</b></li>
+            <li><span>Selador</span><b>5,32 L</b></li>
+          </ul>
+          <div class="total"><span>Perda na tinta</span><b>não se aplica</b></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7 LIMITAÇÕES -->
+  <section id="limitacoes" class="reveal">
+    <span class="eyebrow">Transparência</span>
+    <h2>O que a calculadora não faz</h2>
+    <p class="sub">Ela estima quantidades a partir de coeficientes médios. Conhecer os limites evita surpresa na obra:</p>
+    <div class="grid g3" style="margin-top:24px">
+      <article class="card">
+        <h3>Não substitui projeto estrutural</h3>
+        <p>O aço é uma estimativa por m³ (80 kg na laje, 60 kg na fundação) — não calcula bitola, espaçamento nem sobras de corte. Laje, fundação e muro exigem profissional habilitado.</p>
+      </article>
+      <article class="card">
+        <h3>Traços e espessuras são simplificados</h3>
+        <p>O concreto usa traço fixo 1:2:3, sem opção de FCK. Na parede simples e no reboco, vãos de porta e janela não são descontados — informe a área já líquida.</p>
+      </article>
+      <article class="card">
+        <h3>Preços são referência</h3>
+        <p>Valores médios de lojas online brasileiras (dez/2026), editáveis no catálogo. O total é estimativa: confirme na loja antes de comprar.</p>
+      </article>
+    </div>
+
+    <div class="grid g2" style="margin-top:18px">
+      <div class="aviso">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18.5v.01"/></svg></span>
+        <div>
+          <h3>Estimativa, não proposta</h3>
+          <p>Quantidade real depende das condições da obra: umidade da areia, habilidade da equipe, recortes e clima. Use a calculadora para planejar e pedir o orçamento — a confirmação final é com a loja.</p>
+        </div>
+      </div>
+      <div class="aviso" style="background:var(--laranja-clara);color:var(--tinta)">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <div>
+          <h3 style="color:var(--laranja-texto)">Quer conferir com um atendente?</h3>
+          <p style="color:#7A4A21">Envie a lista pronta pelo WhatsApp e receba a cotação com preço real, prazo e entrega. Leva um toque a partir do resultado da calculadora.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:44px">Perguntas rápidas</h2>
+    <div style="margin-top:16px">
+      <details>
+        <summary>Por que 10% de perda — e quando uso 15%?</summary>
+        <p>10% cobre quebra, cortes, sobras e derramamento no uso normal. Em assentamento diagonal de piso há muito mais recorte nas bordas, por isso a recomendação sobe para 15%. Você pode digitar qualquer valor no campo “Perdas (%)”.</p>
+      </details>
+      <details>
+        <summary>Se sobrar material, a margem foi erro?</summary>
+        <p>Não — sobra pequena é o objetivo. Faltar 1 saco de cimento no meio da concretagem custa muito mais caro (nova viagem, atraso, junta fria no concreto) do que sobrar um pouco. A margem de 10% + arredondamento para cima existe justamente para a obra não parar.</p>
+      </details>
+      <details>
+        <summary>Por que a tinta não tem perda?</summary>
+        <p>Porque o rendimento da lata (m²/L por demão) já é um valor prático de obra, com folga embutida. O mesmo vale para aço e fôrma, estimados por taxas médias por m³ e por m².</p>
+      </details>
+      <details>
+        <summary>Posso calcular várias etapas juntas?</summary>
+        <p>Sim: a opção “Construção personalizada” permite marcar parede + reboco + piso + pintura, por exemplo, usando as mesmas medidas. Para medidas diferentes em cada etapa, calcule separadamente.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="cta reveal">
+    <h2>Pronto para calcular a sua obra?</h2>
+    <p>Escolha o serviço, informe as medidas e receba a lista completa — com PDF e envio pelo WhatsApp.</p>
+    <a class="btn" href="calculadora.html">Calcular minha obra</a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--tinta)">Consalter Materiais de Construção</b> · Foz do Iguaçu — PR</span>
+    <span>Explicação gerada a partir do código atual da calculadora · Preços de referência: dez/2026</span>
+  </div>
+</footer>
+
+<script>
+// Abas de fórmulas
+document.querySelectorAll('.aba').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.aba').forEach(b=>{b.classList.remove('ativa');b.setAttribute('aria-selected','false')});
+    btn.classList.add('ativa');btn.setAttribute('aria-selected','true');
+    document.querySelectorAll('.painel').forEach(p=>p.classList.toggle('ativo',p.dataset.painel===btn.dataset.aba));
+  });
+});
+
+// Simulador de perdas (mesmas contas da calculadora)
+const fmt1 = n => n.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+function atualizarPerda(pct){
+  const p = 1 + pct/100;
+  document.getElementById('perda-valor').textContent = pct + '%';
+  // Parede 5 x 2,8 m, bloco 0,39 x 0,19 (+1cm de junta)
+  const blocos = Math.ceil(14 / ((0.39+0.01)*(0.19+0.01)) * p - 1e-9);
+  document.getElementById('sim-blocos').textContent = blocos.toLocaleString('pt-BR');
+  document.getElementById('sim-blocos-base').textContent = 'sem perda: ' + Math.ceil(14/((0.40)*(0.20))-1e-9).toLocaleString('pt-BR');
+  // Piso 5 x 4 m (pecas 60x60 -> colante 8 kg/m2, sacos de 20 kg)
+  const piso = 20 * p;
+  document.getElementById('sim-piso').textContent = fmt1(piso) + ' m²';
+  document.getElementById('sim-piso-base').textContent = 'sem perda: 20,0 m²';
+  const colante = Math.ceil(20 * p * 8 / 20 - 1e-9);
+  document.getElementById('sim-colante').textContent = colante + (colante===1?' saco':' sacos');
+  document.getElementById('sim-colante-base').textContent = 'sem perda: ' + Math.ceil(20*8/20-1e-9) + ' sacos';
+}
+const range = document.getElementById('perda-range');
+range.addEventListener('input',()=>atualizarPerda(+range.value));
+atualizarPerda(10);
+
+// Animação de entrada ao rolar (respeita reduced-motion via CSS)
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}else{
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>

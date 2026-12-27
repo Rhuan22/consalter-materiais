@@ -39,3 +39,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--laranja-forte); box-s
 .hero::before{
   background:radial-gradient(circle at 35% 35%, rgba(249,115,22,.30), rgba(249,115,22,.09) 42%, transparent 68%);
 }
+
+/* Botao explicacao na calculadora */
+.calc-explica-cta{margin:18px 0 6px}
