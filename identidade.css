@@ -218,11 +218,24 @@ footer .foot-base{border-top-color:#343B43}
 
 /* ---------- WhatsApp flutuante ---------- */
 #zap{
-  background:var(--grafite);color:#fff;
-  border:1.5px solid var(--grafite);
-  box-shadow:4px 4px 0 var(--laranja);
+  background:#25D366;color:#fff;
+  border:1.5px solid #1EBE5D;
+  box-shadow:4px 4px 0 rgba(28,31,36,.9);
+  transition:transform .55s cubic-bezier(.34,1.8,.4,1),background .25s,border-color .25s,box-shadow .35s,color .2s;
+  will-change:transform;
 }
-#zap:hover{background:#343B43;transform:translate(-1px,-1px)}
+/* Hover: texto branco (nunca escurece) + esticada elástica */
+#zap:hover{
+  background:#1EBE5D;color:#fff;
+  transform:scale(1.1,1.16) translateY(-2px);
+  box-shadow:6px 6px 0 rgba(28,31,36,.9);
+}
+#zap:active{
+  color:#fff;
+  transform:scale(.94,1.04);
+  transition-duration:.12s;
+}
+#zap:focus-visible{color:#fff}
 
 /* ---------- Motion contido e acessível ---------- */
 @media (prefers-reduced-motion: reduce){

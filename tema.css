@@ -26,9 +26,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--laranja-forte); box-s
 .of-economia{color:var(--laranja-texto)}
 .bump input{accent-color:var(--laranja-forte)}
 
-/* WhatsApp flutuante no grafite da marca, laranja no hover */
-#zap{background:#23272C; border-color:#23272C; color:#fff; box-shadow:0 12px 28px rgba(28,31,36,.35)}
-#zap:hover{background:var(--laranja); border-color:var(--laranja); color:#23272C}
+/* WhatsApp flutuante verde, texto branco sempre (inclusive no hover) */
+#zap{background:#25D366; border-color:#25D366; color:#fff; box-shadow:0 12px 28px rgba(37,211,102,.38)}
+#zap:hover{background:#1EBE5D; border-color:#1EBE5D; color:#fff}
+#zap:focus-visible{color:#fff}
 
 /* Brilhos ambiente em laranja suave */
 #cursor-glow{

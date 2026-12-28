@@ -158,9 +158,9 @@ header.rolou .navbar{box-shadow:0 18px 44px rgba(28,31,36,.16)}
 .logo-marca{transition:transform .4s var(--ease-out)}
 .logo:hover .logo-marca{transform:rotate(-6deg) scale(1.05)}
 
-/* Botão flutuante com pulso suave */
+/* Botão flutuante com pulso suave (verde WhatsApp) */
 #zap{animation:zapPulse 3.2s ease-in-out infinite}
-@keyframes zapPulse{0%,100%{box-shadow:0 12px 28px rgba(249,115,22,.40)}50%{box-shadow:0 12px 34px rgba(249,115,22,.62),0 0 0 10px rgba(249,115,22,.10)}}
+@keyframes zapPulse{0%,100%{box-shadow:0 12px 28px rgba(37,211,102,.38)}50%{box-shadow:0 12px 34px rgba(37,211,102,.55),0 0 0 10px rgba(37,211,102,.12)}}
 
 /* Showcase contemporâneo */
 .showcase-card{box-shadow:0 30px 70px rgba(28,31,36,.18)}
