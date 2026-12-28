@@ -47,7 +47,8 @@ if (!calmoC && finoC) {
     });
   };
   aplicarTilt(document.querySelector('.hero-midia .reel'), 7);
-  const observarTilt = () => document.querySelectorAll('.card,.teaser-card,.serv li,.casos button,.sobre-cards>div')
+  // .sobre-cards>div fica fora do tilt: o hover dele é subir (translateY), sem conflito de transform
+  const observarTilt = () => document.querySelectorAll('.card,.teaser-card,.serv li,.casos button')
     .forEach(el => aplicarTilt(el, 5));
   observarTilt();
   const listaC = document.querySelector('#lista');
