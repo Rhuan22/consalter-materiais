@@ -82,6 +82,14 @@ details,.dialog-card{
   transform:translate(-2px,-2px);
   box-shadow:6px 6px 0 rgba(28,31,36,.92);
 }
+.sobre-cards>div{
+  border:1.5px solid var(--grafite);
+  transition:transform .4s var(--ease),box-shadow .35s var(--ease);
+}
+.sobre-cards>div:hover{
+  transform:translateY(-8px);
+  box-shadow:6px 8px 0 rgba(28,31,36,.92);
+}
 dialog{
   border:1.5px solid var(--grafite);
   border-radius:24px;
@@ -250,8 +258,8 @@ footer .foot-base{border-top-color:#343B43}
     scroll-behavior:auto !important;
   }
   .card:hover,.teaser-card:hover,.btn-laranja:hover,.btn-ghost:hover,
-  .opt:hover,#zap:hover{transform:none !important}
+  .opt:hover,.sobre-cards>div:hover,#zap:hover{transform:none !important}
 }
 @media (hover:none){
-  .card:hover,.teaser-card:hover,.opt:hover{transform:none}
+  .card:hover,.teaser-card:hover,.opt:hover,.sobre-cards>div:hover{transform:none}
 }
