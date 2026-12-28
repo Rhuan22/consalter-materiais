@@ -130,3 +130,28 @@ if(!calmo){
   if(hero){const io2=new IntersectionObserver(()=>{}, {threshold:0});io2.observe(hero)}
 }
 function fotosProdutos(){$$('#lista .card').forEach(c=>{const h=c.querySelector('h3'),i=c.querySelector('.ico');if(!h||!i)return;const k=h.textContent;if(FOTOS[k]){i.style.backgroundImage=`url("${FOTOS[k]}")`;i.classList.add('foto')}})}
+
+// ===== WhatsApp flutuante: leve seguida elástica atrás do mouse (só com mouse, sem reduced-motion) =====
+(function(){
+  const zap=$('#zap');
+  if(!zap||calmo)return;
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  let raf=null,tx=0,ty=0;
+  const aplicar=()=>{
+    zap.style.translate=tx+'px '+ty+'px';
+    raf=null;
+  };
+  const agendar=()=>{if(!raf)raf=requestAnimationFrame(aplicar)};
+  zap.addEventListener('mousemove',e=>{
+    const r=zap.getBoundingClientRect();
+    const dx=e.clientX-(r.left+r.width/2);
+    const dy=e.clientY-(r.top+r.height/2);
+    // Segue só uma fração do caminho do mouse, com limite suave
+    tx=Math.max(-10,Math.min(10,dx*.16));
+    ty=Math.max(-8,Math.min(8,dy*.14));
+    agendar();
+  });
+  zap.addEventListener('mouseleave',()=>{
+    tx=0;ty=0;agendar();
+  });
+})();

@@ -221,7 +221,7 @@ footer .foot-base{border-top-color:#343B43}
   background:#25D366;color:#fff;
   border:1.5px solid #1EBE5D;
   box-shadow:4px 4px 0 rgba(28,31,36,.9);
-  transition:transform .55s cubic-bezier(.34,1.8,.4,1),background .25s,border-color .25s,box-shadow .35s,color .2s;
+  transition:transform .55s cubic-bezier(.34,1.8,.4,1),translate .45s cubic-bezier(.34,1.8,.4,1),background .25s,border-color .25s,box-shadow .35s,color .2s;
   will-change:transform;
 }
 /* Hover: texto branco (nunca escurece) + esticada elástica */
