@@ -187,9 +187,9 @@ details{border-bottom:1px solid var(--linha)}
 .contato-form{display:flex;flex-direction:column}
 .contato-form .form-nota{margin-top:auto;padding-top:12px}
 #info{background:var(--salvia-escura);color:#fff;border-radius:var(--raio);padding:30px;box-shadow:var(--sombra)}
-#info h3{margin-top:0;color:var(--areia)}
+#info h3{margin-top:0;color:#fff}
 #info p{margin:0 0 12px}
-#info b{color:var(--areia)}
+#info b{color:#fff}
 .contato-form{background:#EEF0F3;border:1px solid var(--linha);border-radius:var(--raio);padding:30px;box-shadow:var(--sombra-pq)}
 .form-nota{color:var(--tinta-suave);font-size:.88rem;margin:12px 0 0}
 #mapa{margin:36px auto 0;max-width:1020px;text-align:center}

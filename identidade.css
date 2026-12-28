@@ -216,6 +216,10 @@ details[open]{box-shadow:5px 5px 0 rgba(28,31,36,.92)}
 footer{background:var(--grafite-3);border-top:1.5px solid var(--grafite);color:#C6CCD4}
 footer .foot-base{border-top-color:#343B43}
 
+/* ---------- Cartão de contato: todas as letras brancas sobre o laranja ---------- */
+#info,#info h3,#info p,#info b,#info span,#info a:not(.btn){color:#fff}
+#info .btn{color:var(--grafite-3)}
+
 /* ---------- WhatsApp flutuante ---------- */
 #zap{
   background:#25D366;color:#fff;
